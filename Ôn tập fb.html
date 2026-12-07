@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFlat — Từ của bạn, Bài test & Tập nói Phát âm v2.3 (Light Mode)</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F1F5F9',
+            surface: '#FFFFFF',
+            subsurface: '#F8FAFC',
+            listening: '#F0F9FF',
+            accent: {
+              primary: '#0284C7',
+              soft: '#E0F2FE',
+            },
+            progress: {
+              track: '#E2E8F0',
+            },
+            semantic: {
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              rose: '#F43F5E',
+            },
+            ink: {
+              primary: '#0F172A',
+              secondary: '#334155',
+              muted: '#64748B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #E2E8F0;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(2, 132, 199, 0.08), transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.07), transparent 45%);
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+    }
+
+    /* Mobile Device Frame */
+    .phone-frame {
+      width: 400px;
+      max-width: 100vw;
+      height: 852px;
+      max-height: 94vh;
+      border-radius: 44px;
+      background-color: #F1F5F9;
+      box-shadow:
+        0 0 0 10px #FFFFFF,
+        0 0 0 12px #CBD5E1,
+        0 30px 70px -12px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Soft Elevation System (Zero Hard Dark Outlines) */
+    .elevation-header {
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .elevation-word-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .elevation-flashcard {
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    .elevation-prompt-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .elevation-bottom-bar {
+      background: #FFFFFF;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Expanded Vertical Center Speaking Card with Top Pointer */
+    .speaking-center-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      position: relative;
+    }
+    .speaking-center-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 9px solid #FFFFFF;
+      filter: drop-shadow(0 -2px 2px rgba(15, 23, 42, 0.02));
+    }
+
+    /* Borderless Ambient Glow Record Button */
+    .record-btn-idle {
+      width: 100%;
+      height: 58px;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: background-color 220ms ease, box-shadow 220ms ease, transform 120ms ease;
+    }
+    .record-btn-listening {
+      width: 100%;
+      height: 58px;
+      background: #F0F9FF;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(2, 132, 199, 0.22);
+      transition: background-color 220ms ease, box-shadow 140ms ease, transform 120ms ease;
+    }
+
+    /* Recording Pulse Dot */
+    @keyframes recDotPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45);
+      }
+      50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 6px rgba(2, 132, 199, 0);
+      }
+    }
+    .rec-dot-pulse {
+      animation: recDotPulse 1.3s ease-in-out infinite;
+    }
+
+    /* Unified Slide-Up Bottom Feedback Drawer (Test, Spelling, Speaking) */
+    .feedback-drawer {
+      width: 100%;
+      border: none;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px 24px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+    }
+    .feedback-drawer-hidden {
+      transform: translateY(105%);
+      pointer-events: none;
+    }
+    .feedback-drawer-visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Youthful AI Tutor Micro-Animations */
+    .tutor-head-group {
+      transform-origin: 56px 76px;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tutor-listening .tutor-head-group {
+      transform: rotate(-6.5deg) translateX(-1px);
+    }
+    @keyframes tutorTalkMouth {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.25); }
+    }
+    @keyframes tutorHappyNod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-4px) rotate(3deg); }
+      70% { transform: translateY(1px) rotate(-2deg); }
+    }
+    .tutor-speaking .tutor-mouth-anim {
+      transform-origin: 56px 65px;
+      animation: tutorTalkMouth 0.3s ease-in-out infinite;
+    }
+    .tutor-happy .tutor-head-group {
+      animation: tutorHappyNod 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2;
+    }
+
+    /* Center Audio Visualizer Bars */
+    .visualizer-bar {
+      width: 3.5px;
+      border-radius: 9999px;
+      transition: height 95ms ease, background-color 220ms ease;
+    }
+
+    /* Active & Inactive Mode Cards (High-Contrast Gradient Active + Zero-Stroke Light Mode) */
+    .mode-card-active {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.24);
+    }
+    .mode-card-inactive {
+      background-color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    /* CEFR Vocabulary Badges */
+    .cefr-badge {
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 7px;
+      min-width: 30px;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cefr-a {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+    .cefr-b {
+      background-color: #EFF6FF;
+      color: #0284C7;
+    }
+    .cefr-c {
+      background-color: #F5F3FF;
+      color: #7C3AED;
+    }
+
+    /* Inset Memory Progress Track (Solid Single-Color Fill per State) */
+    .inset-progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .inset-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1), background-color 350ms ease;
+    }
+
+    /* Tactile Physical Letter Tile */
+    .letter-tile {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #CBD5E1, 0 4px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
+    }
+    .letter-tile:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1, 0 2px 4px rgba(15, 23, 42, 0.06);
+    }
+    .letter-tile:disabled {
+      opacity: 0.32;
+      box-shadow: none;
+      background: #E2E8F0;
+      cursor: default;
+    }
+
+    /* 3D Flashcard Flip */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Horizontal Shake Animation */
+    @keyframes slotShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: slotShake 0.3s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-6 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- MOBILE APP FRAME -->
+  <main class="phone-frame" aria-label="Cụm tính năng Từ của bạn — TFlat v2.3 Light Mode">
+
+    <!-- Status Bar -->
+    <div class="bg-surface px-7 pt-3 pb-1.5 flex items-center justify-between text-[12px] font-semibold text-ink-primary shrink-0 select-none z-20">
+      <span>16:31</span>
+      <div class="w-24 h-5 bg-slate-900 rounded-full"></div>
+      <div class="flex items-center gap-1.5 text-ink-secondary">
+        <span class="text-[10px] font-bold">5G</span>
+        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <span class="px-1.5 py-0.2 bg-slate-100 rounded text-[10px] font-bold text-ink-primary">94</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: MÀN HÌNH CHÍNH "TỪ CỦA BẠN" (VOCABULARY HUB)                -->
+    <!-- =================================================================== -->
+    <section id="view-hub" class="flex-1 flex flex-col min-h-0">
+
+      <!-- 1. Top App Bar -->
+      <header class="bg-surface h-[54px] px-3 flex items-center justify-between gap-2 shrink-0 z-20 relative">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button
+            onclick="showToast('Quay lại màn hình tra từ điển')"
+            aria-label="Quay lại"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-primary hover:bg-slate-100 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h1 class="text-[18px] font-bold text-ink-primary truncate">Từ của bạn</h1>
+        </div>
+
+        <button
+          onclick="toggleFolderSheet(true)"
+          aria-label="Chọn thư mục từ vựng"
+          class="h-[34px] px-3 rounded-[999px] bg-canvas hover:bg-slate-200/75 text-ink-primary text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+        >
+          <i data-lucide="folder" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+          <span id="active-folder-label">Tất cả (18)</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-ink-muted"></i>
+        </button>
+      </header>
+
+      <!-- 2. Fixed 2-Tab Lifecycle Bar -->
+      <nav aria-label="Vòng đời ghi nhớ từ vựng" class="elevation-header h-[42px] grid grid-cols-2 shrink-0 relative z-10">
+        <button
+          id="hub-tab-review"
+          onclick="switchHubTab('review')"
+          class="h-full text-[13px] font-semibold text-[#0284C7] flex items-center justify-center relative transition cursor-pointer"
+        >
+          <span>Cần ôn tập (<span id="review-tab-count">10</span>)</span>
+          <span id="indicator-review" class="absolute bottom-0 left-4 right-4 h-[2.5px] rounded-t-full bg-[#0284C7]"></span>
+        </button>
+
+        <button
+          id="hub-tab-mastered"
+          onclick="switchHubTab('mastered')"
+          class="h-full text-[13px] font-semibold text-ink-muted hover:text-ink-primary flex items-center justify-center relative transition cursor-pointer"
+        >
+          <span>Đã thuộc (<span id="mastered-tab-count">8</span>)</span>
+          <span id="indicator-mastered" class="hidden absolute bottom-0 left-4 right-4 h-[2.5px] rounded-t-full bg-[#0284C7]"></span>
+        </button>
+      </nav>
+
+      <!-- 3. Top Content Area: 4-Card Mode Selector + Search + 2 Balanced Tools -->
+      <div class="px-4 pt-3 pb-2.5 space-y-2.5 shrink-0 bg-canvas">
+
+        <!-- A. CHỌN CHẾ ĐỘ HỌC -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Chọn chế độ học</span>
+            <span id="active-mode-hint" class="text-[12px] font-medium text-[#0284C7]">Luyện nói & phát âm</span>
+          </div>
+          <div id="mode-cards-grid" class="grid grid-cols-4 gap-[8px]" role="radiogroup" aria-label="Chọn chế độ học">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- B. Search Bar -->
+        <div class="h-[38px] rounded-[12px] bg-surface px-3 flex items-center gap-2 shadow-[0_2px_8px_rgba(15,23,42,0.04)] focus-within:ring-2 focus-within:ring-[#0284C7]/30">
+          <i data-lucide="search" class="w-4 h-4 text-ink-muted shrink-0"></i>
+          <input
+            id="hub-search-input"
+            type="text"
+            oninput="renderWordList()"
+            placeholder="Tìm trong 10 từ..."
+            aria-label="Tìm từ trong thư mục"
+            class="w-full bg-transparent text-[13px] text-ink-primary placeholder-ink-muted focus:outline-none"
+          />
+          <button
+            id="hub-search-clear"
+            onclick="clearHubSearch()"
+            aria-label="Xóa tìm kiếm"
+            class="hidden w-5 h-5 rounded-full bg-slate-200 text-ink-secondary items-center justify-center cursor-pointer"
+          >
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+
+        <!-- C. Balanced 2-Button Toolbar -->
+        <div id="toolbar-default" class="grid grid-cols-2 gap-[10px]">
+          <button
+            onclick="enterSelectionMode()"
+            class="h-[38px] rounded-[10px] bg-surface hover:bg-sky-50 text-ink-primary text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] active:scale-[0.98] transition cursor-pointer"
+          >
+            <i data-lucide="check-square" class="w-4 h-4 text-[#0284C7]"></i>
+            <span>Chọn từ</span>
+          </button>
+
+          <button
+            onclick="toggleSortSheet(true)"
+            aria-label="Mở tùy chọn sắp xếp"
+            class="h-[38px] rounded-[10px] bg-surface hover:bg-slate-50 text-ink-primary text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] active:scale-[0.98] transition cursor-pointer"
+          >
+            <i data-lucide="arrow-up-down" class="w-4 h-4 text-ink-muted"></i>
+            <span id="sort-label" class="truncate">Sắp xếp</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-ink-muted shrink-0"></i>
+          </button>
+        </div>
+
+        <!-- State 2 Toolbar (Shown when selecting words — "Chọn 10 đầu" preserved 100%) -->
+        <div id="toolbar-selecting" class="hidden items-center justify-between gap-2">
+          <button
+            onclick="clearAllSelections()"
+            class="h-[38px] px-3 rounded-[10px] bg-surface hover:bg-slate-100 text-ink-secondary text-[12.5px] font-semibold inline-flex items-center gap-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <span>Bỏ chọn</span>
+          </button>
+
+          <button
+            onclick="selectFirstTenWords()"
+            class="h-[38px] px-3 rounded-[10px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#0284C7] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+            <span>Chọn 10 đầu</span>
+          </button>
+
+          <button
+            onclick="deleteSelectedWords()"
+            aria-label="Xóa các từ đã chọn"
+            class="h-[38px] px-3 rounded-[10px] bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] text-[12.5px] font-semibold inline-flex items-center gap-1 active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Xóa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Scrollable Clean Word Cards List -->
+      <div id="word-list-container" class="flex-1 overflow-y-auto custom-scroll px-4 pt-0.5 pb-4 space-y-2.5 bg-canvas">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- 5. Swapped One-Handed Bottom Action Bar -->
+      <footer class="elevation-bottom-bar h-[74px] px-4 py-3 flex items-center gap-[10px] shrink-0 z-20">
+        <button
+          id="bottom-scope-default-btn"
+          onclick="toggleBatchSizeSheet(true)"
+          aria-label="Chọn số lượng từ mỗi phiên học"
+          class="w-[42%] h-[50px] rounded-[14px] bg-canvas hover:bg-slate-200/80 text-ink-primary px-2.5 text-[13px] font-semibold inline-flex items-center justify-center gap-1 active:scale-[0.98] transition cursor-pointer"
+        >
+          <span id="session-limit-label" class="truncate">Học 10 từ</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted shrink-0"></i>
+        </button>
+
+        <!-- Borderless Tinted Secondary Pill: Tự chọn (N) ✕ -->
+        <div
+          id="bottom-scope-custom-pill"
+          class="hidden w-[42%] h-[50px] rounded-[14px] bg-[#D1FAE5] border-0 text-[#047857] px-3 text-[14.5px] font-semibold items-center justify-between gap-1"
+        >
+          <span class="truncate">Tự chọn (<span id="custom-selected-count">0</span>)</span>
+          <button
+            onclick="clearAllSelections()"
+            aria-label="Hủy tự chọn từ"
+            title="Hủy tự chọn và quay lại Học 10 từ"
+            class="w-7 h-7 rounded-lg hover:bg-emerald-200/75 text-[#047857] flex items-center justify-center shrink-0 transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+        <button
+          onclick="startStudySession()"
+          class="w-[58%] h-[50px] rounded-[14px] bg-[#0284C7] hover:bg-[#0369A1] text-white text-[14.5px] font-bold inline-flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(2,132,199,0.28)] active:scale-[0.98] transition cursor-pointer"
+        >
+          <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+          <span>Bắt đầu học</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: MÀN HÌNH "ÔN TẬP" (3D FLASHCARD REVIEW)                     -->
+    <!-- =================================================================== -->
+    <section id="view-flashcard" class="hidden flex-1 flex flex-col min-h-0 bg-canvas">
+      <header class="bg-surface h-[54px] px-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button
+            onclick="returnToHub()"
+            aria-label="Quay lại Từ của bạn"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-primary hover:bg-slate-100 active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-[17px] font-bold text-ink-primary">Ôn tập</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="fc-progress-text" class="text-[13px] font-bold text-ink-secondary bg-canvas px-2.5 py-1 rounded-full">
+            1 / 10
+          </span>
+          <button
+            onclick="toggleFlashcardSettings()"
+            aria-label="Cài đặt ôn tập"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-slate-100 active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="w-full h-[4px] bg-slate-200 shrink-0">
+        <div id="fc-progress-bar" class="h-full bg-[#0284C7] transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div id="fc-settings-panel" class="hidden mx-4 mt-3 p-3.5 rounded-[16px] bg-surface shadow-[0_8px_24px_rgba(15,23,42,0.12)] space-y-2.5 z-20">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] font-semibold text-ink-primary">Tự động phát âm khi mở thẻ</span>
+          <input id="fc-auto-audio" type="checkbox" checked class="w-4 h-4 accent-[#0284C7] cursor-pointer" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] font-semibold text-ink-primary">Tự động lật thẻ sau 3 giây</span>
+          <input id="fc-auto-flip" type="checkbox" onchange="handleAutoFlipToggle()" class="w-4 h-4 accent-[#0284C7] cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="flex-1 px-4 py-4 flex flex-col justify-center min-h-0">
+        <div class="flip-perspective w-full h-[86%] max-h-[490px] cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fc-flip-inner" class="flip-inner">
+
+            <!-- FRONT FACE -->
+            <div class="flip-face elevation-flashcard p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fc-front-cefr" class="cefr-badge cefr-a">A2</span>
+                  <span id="fc-front-pos" class="text-[12px] font-medium text-ink-muted">• Ngoại động từ</span>
+                </div>
+                <button
+                  onclick="event.stopPropagation(); speakCurrentFlashcard()"
+                  aria-label="Nghe phát âm"
+                  class="w-[44px] h-[44px] rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] flex items-center justify-center active:scale-95 transition cursor-pointer"
+                >
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+              <div class="text-center px-2">
+                <h3 id="fc-front-word" class="text-[36px] leading-[42px] font-extrabold text-ink-primary tracking-tight">
+                  bear
+                </h3>
+                <p id="fc-front-ipa" class="text-[16px] font-medium text-ink-muted mt-1.5">
+                  /beər/
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="text-center">
+                  <span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink-muted bg-subsurface px-3.5 py-1.5 rounded-full">
+                    <i data-lucide="hand" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+                    <span>Chạm vào thẻ để lật xem</span>
+                  </span>
+                </div>
+                <div class="inset-progress-track">
+                  <div id="fc-front-progress" class="inset-progress-fill" style="width: 60%; background-color: #F59E0B;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="flip-face flip-back elevation-flashcard p-5 flex flex-col justify-between overflow-y-auto custom-scroll">
+              <div>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="fc-back-cefr" class="cefr-badge cefr-a">A2</span>
+                    <span id="fc-back-word" class="text-[20px] font-bold text-ink-primary">bear</span>
+                    <span id="fc-back-ipa" class="text-[13px] text-ink-muted">/beər/</span>
+                  </div>
+                  <button
+                    onclick="event.stopPropagation(); speakCurrentFlashcard()"
+                    aria-label="Nghe phát âm"
+                    class="w-[40px] h-[40px] rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
+                  >
+                    <i data-lucide="volume-2" class="w-4.5 h-4.5"></i>
+                  </button>
+                </div>
+
+                <div class="mt-4">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Nghĩa chính</span>
+                  <p id="fc-back-meaning" class="text-[22px] leading-[30px] font-bold text-ink-primary mt-1">
+                    mang, chịu đựng
+                  </p>
+                </div>
+
+                <div class="mt-4 rounded-[14px] bg-subsurface p-3.5 flex items-start gap-2.5">
+                  <button
+                    onclick="event.stopPropagation(); speakCurrentFlashcardExample()"
+                    aria-label="Nghe câu ví dụ"
+                    class="w-8 h-8 rounded-lg bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] flex items-center justify-center shrink-0 mt-0.5 active:scale-95 transition cursor-pointer"
+                  >
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <div class="min-w-0 flex-1">
+                    <p id="fc-back-example-en" class="text-[14.5px] leading-[21px] font-semibold text-[#0284C7]">
+                      She couldn't bear the pain any longer.
+                    </p>
+                    <p id="fc-back-example-vi" class="text-[13.5px] leading-[19px] text-ink-secondary mt-1">
+                      Cô ấy không thể chịu đựng cơn đau thêm nữa.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-2">
+                <p class="text-center text-[11.5px] text-ink-muted">Đánh giá mức độ ghi nhớ của bạn bên dưới</p>
+                <div class="inset-progress-track">
+                  <div id="fc-back-progress" class="inset-progress-fill" style="width: 60%; background-color: #F59E0B;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-4 pb-6 pt-1 shrink-0">
+        <button
+          id="fc-pre-flip-cta"
+          onclick="flipFlashcard()"
+          class="w-full h-[50px] rounded-[14px] bg-surface text-[#0284C7] text-[14px] font-semibold shadow-[0_2px_10px_rgba(15,23,42,0.06)] hover:bg-sky-50 active:scale-[0.99] transition cursor-pointer"
+        >
+          Chạm vào thẻ để kiểm tra đáp án
+        </button>
+
+        <div id="fc-rating-controls" class="hidden grid grid-cols-3 gap-2.5">
+          <button
+            onclick="rateFlashcard('forgot')"
+            class="h-[52px] rounded-[14px] bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] text-[13.5px] font-bold flex flex-col items-center justify-center active:scale-95 transition cursor-pointer"
+          >
+            <span>✕ Quên</span>
+            <span class="text-[10px] font-medium opacity-80">Ôn lại (25%)</span>
+          </button>
+
+          <button
+            onclick="rateFlashcard('hard')"
+            class="h-[52px] rounded-[14px] bg-[#FFFBEB] hover:bg-amber-100 text-[#D97706] text-[13.5px] font-bold flex flex-col items-center justify-center active:scale-95 transition cursor-pointer"
+          >
+            <span>~ Hơi nhớ</span>
+            <span class="text-[10px] font-medium opacity-80">Đang ôn (60%)</span>
+          </button>
+
+          <button
+            onclick="rateFlashcard('mastered')"
+            class="h-[52px] rounded-[14px] bg-[#ECFDF5] hover:bg-emerald-100 text-[#059669] text-[13.5px] font-bold flex flex-col items-center justify-center active:scale-95 transition cursor-pointer"
+          >
+            <span>✓ Thuộc</span>
+            <span class="text-[10px] font-medium opacity-80">Đã thuộc (100%)</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: MÀN HÌNH "TẬP VIẾT" (SPELLING & WORD BUILDER)               -->
+    <!-- =================================================================== -->
+    <section id="view-spelling" class="hidden flex-1 flex flex-col min-h-0 bg-canvas relative">
+      <header class="bg-surface h-[54px] px-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button
+            onclick="returnToHub()"
+            aria-label="Quay lại"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-primary hover:bg-slate-100 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-[17px] font-bold text-ink-primary truncate">Tập viết</h2>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="sp-progress-text" class="text-[13px] font-bold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-1 rounded-full">
+            1 / 10
+          </span>
+          <button
+            onclick="returnToHub()"
+            aria-label="Thoát chế độ tập viết"
+            class="w-8 h-8 rounded-full bg-canvas text-ink-secondary hover:text-ink-primary flex items-center justify-center cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="w-full h-[4px] bg-slate-200 shrink-0">
+        <div id="sp-progress-bar" class="h-full bg-[#10B981] transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div class="flex-1 px-4 pt-4 pb-5 flex flex-col justify-between min-h-0">
+        <div class="elevation-prompt-card p-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="sp-cefr" class="cefr-badge cefr-a">A2</span>
+              <span id="sp-pos" class="text-[12px] font-medium text-ink-muted">• Ngoại động từ</span>
+            </div>
+            <button
+              onclick="speakSpellingWord()"
+              aria-label="Nghe phát âm từ cần viết"
+              class="w-10 h-10 rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="text-center py-3">
+            <h3 id="sp-meaning" class="text-[22px] leading-[30px] font-bold text-ink-primary">
+              mang, chịu đựng
+            </h3>
+            <p id="sp-ipa" class="text-[14px] font-medium text-ink-muted mt-1">
+              /beər/
+            </p>
+          </div>
+
+          <div class="inset-progress-track mt-1">
+            <div id="sp-card-progress" class="inset-progress-fill" style="width: 60%; background-color: #F59E0B;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center my-2">
+          <div id="sp-slots-container" class="flex flex-wrap items-center justify-center gap-2"></div>
+          <p id="sp-feedback-hint" class="text-[12px] font-medium text-ink-muted mt-2.5 h-4">
+            Chạm các chữ cái bên dưới để ghép thành từ đúng
+          </p>
+        </div>
+
+        <div id="sp-bottom-controls" class="space-y-3.5 transition-opacity duration-200">
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              onclick="speakSpellingWord()"
+              class="h-10 rounded-full bg-surface hover:bg-sky-50 text-ink-primary text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_2px_6px_rgba(15,23,42,0.05)] active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+              <span>Nghe lại</span>
+            </button>
+
+            <button
+              onclick="useSpellingHint()"
+              class="h-10 rounded-full bg-[#FFFBEB] hover:bg-amber-100 text-[#D97706] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_2px_6px_rgba(15,23,42,0.04)] active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              <span>Gợi ý chữ</span>
+            </button>
+
+            <button
+              onclick="skipSpellingWord()"
+              class="h-10 rounded-full bg-surface hover:bg-slate-100 text-ink-secondary text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_2px_6px_rgba(15,23,42,0.05)] active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+              <span>Bỏ qua</span>
+            </button>
+          </div>
+
+          <div class="rounded-[18px] bg-surface/90 p-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+            <div id="sp-tiles-container" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Bottom Feedback Drawer: Spelling Success -->
+      <aside
+        id="sp-drawer-success"
+        aria-label="Kết quả ghép từ chính xác"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#ECFDF5] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#059669]">
+            <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 class="text-[18px] font-bold leading-snug">Chính xác!</h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="speakSpellingWord()"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#D1FAE5] hover:bg-emerald-200 text-[#065F46] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe lại</span>
+          </button>
+        </div>
+
+        <p id="sp-success-detail" class="text-[14px] font-medium text-[#065F46] mt-2">
+          Nghĩa: mang, chịu đựng
+        </p>
+
+        <button
+          id="sp-success-next-btn"
+          type="button"
+          onclick="advanceSpellingAfterFeedback()"
+          class="mt-4 w-full h-[50px] rounded-[14px] bg-[#10B981] hover:bg-[#059669] text-white text-[15px] font-bold flex items-center justify-center shadow-[0_4px_14px_rgba(16,185,129,0.28)] active:scale-[0.985] transition cursor-pointer"
+        >
+          Tiếp tục
+        </button>
+      </aside>
+
+      <!-- Unified Bottom Feedback Drawer: Spelling Error -->
+      <aside
+        id="sp-drawer-error"
+        aria-label="Kết quả ghép từ chưa chính xác"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#FFF1F2] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#E11D48]">
+            <i data-lucide="x-circle" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 class="text-[18px] font-bold text-[#BE123C] leading-snug">Chưa chính xác!</h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="speakSpellingWord()"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe mẫu</span>
+          </button>
+        </div>
+
+        <p id="sp-error-detail" class="text-[14px] font-medium text-[#881337] mt-2">
+          Đáp án đúng: bear (/beər/)
+        </p>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="retrySpellingAttempt()"
+            class="h-[50px] rounded-[14px] bg-[#E11D48] hover:bg-rose-700 text-white text-[14.5px] font-bold flex items-center justify-center shadow-[0_4px_12px_rgba(225,29,72,0.25)] active:scale-[0.985] transition cursor-pointer"
+          >
+            Thử lại
+          </button>
+
+          <button
+            type="button"
+            onclick="advanceSpellingAfterFeedback()"
+            class="h-[50px] rounded-[14px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[14.5px] font-bold flex items-center justify-center active:scale-[0.985] transition cursor-pointer"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: MÀN HÌNH "TẬP NÓI & PHÁT ÂM" v2.0 (VERTICAL CENTER STAGE)   -->
+    <!-- =================================================================== -->
+    <section id="view-speaking" class="hidden flex-1 flex flex-col min-h-0 bg-canvas relative">
+
+      <!-- 1. Top App Bar -->
+      <header class="bg-surface h-[54px] px-3 flex items-center justify-between shrink-0 z-10">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button
+            onclick="returnToHub()"
+            aria-label="Quay lại Từ của bạn"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-primary hover:bg-slate-100 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-[17px] font-bold text-ink-primary truncate">Tập nói & Phát âm</h2>
+        </div>
+
+        <span id="spk-progress-text" class="text-[13px] font-bold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-1 rounded-full shrink-0">
+          1 / 10
+        </span>
+      </header>
+
+      <!-- Linear Progress Bar -->
+      <div class="w-full h-[4px] bg-slate-200 shrink-0">
+        <div id="spk-progress-bar" class="h-full bg-[#0284C7] transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <!-- 2. Main Vertical Center Stage Workspace -->
+      <div class="flex-1 px-4 pt-3.5 pb-5 flex flex-col justify-between min-h-0">
+
+        <!-- Instruction Line -->
+        <p class="text-[13.5px] font-semibold text-ink-secondary">
+          Nghe và lặp lại theo trợ lý
+        </p>
+
+        <!-- 2.1 Vertical Center Stage: Youthful AI Tutor Circle (Top) + Expanded Speaking Card (Bottom) -->
+        <div class="flex flex-col items-center w-full my-auto">
+
+          <!-- AI Tutor Avatar on Pastel Circle (112x112px, #E0F2FE, No Square Box) -->
+          <div
+            id="ai-tutor-circle"
+            onclick="playSamplePronunciation('en-US', 0.95)"
+            title="Chạm để nghe trợ lý đọc mẫu"
+            class="w-[112px] h-[112px] rounded-full bg-[#E0F2FE] flex items-center justify-center relative cursor-pointer select-none overflow-hidden transition-transform duration-300 active:scale-95"
+          >
+            <svg class="w-[104px] h-[104px]" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Gia sư AI TFLAT">
+              <defs>
+                <linearGradient id="tutorHoodie" x1="26" y1="82" x2="86" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284C7" />
+                  <stop offset="1" stop-color="#0369A1" />
+                </linearGradient>
+                <linearGradient id="tutorFaceGrad" x1="36" y1="30" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF7ED" />
+                  <stop offset="1" stop-color="#FFEDD5" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="56" cy="56" r="48" fill="#FFFFFF" fill-opacity="0.35" />
+
+              <path d="M24 112C24 94.5 37.5 85 56 85C74.5 85 88 94.5 88 112" fill="url(#tutorHoodie)" />
+              <path d="M44 85L56 97L68 85" fill="#FFFFFF" />
+              <path d="M35 91.5C40.5 96.5 47.8 99.5 56 99.5C64.2 99.5 71.5 96.5 77 91.5" stroke="#F97316" stroke-width="3" stroke-linecap="round" />
+
+              <g class="tutor-head-group">
+                <rect x="49" y="73" width="14" height="14" rx="7" fill="#FED7AA" />
+                <path d="M31 53C31 35 41.5 23 56 23C70.5 23 81 35 81 53V61H31V53Z" fill="#1E293B" />
+                <rect x="35" y="33" width="42" height="44" rx="21" fill="url(#tutorFaceGrad)" />
+                <path d="M34 48C34 33 43.5 24 56 24C68.5 24 78 33 78 48C74.5 41 68 38.5 61 40.5C55.2 42.2 48.5 41 43 37C39 40 36 44 34 48Z" fill="#0F172A" />
+
+                <path d="M29 53C29 36.8 41 24 56 24C71 24 83 36.8 83 53" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round" />
+                <rect x="24" y="46" width="8.5" height="18" rx="4.25" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <rect x="79.5" y="46" width="8.5" height="18" rx="4.25" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <rect x="26.8" y="50" width="3" height="10" rx="1.5" fill="#F97316" />
+                <rect x="82.2" y="50" width="3" height="10" rx="1.5" fill="#F97316" />
+
+                <path d="M42.5 47.5C44.5 46 47.5 46 49.5 47.5" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+                <path d="M62.5 47.5C64.5 46 67.5 46 69.5 47.5" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+
+                <g id="tutor-eyes-normal">
+                  <circle cx="46" cy="53.5" r="3.1" fill="#0F172A" />
+                  <circle cx="66" cy="53.5" r="3.1" fill="#0F172A" />
+                  <circle cx="47" cy="52.4" r="1.1" fill="#FFFFFF" />
+                  <circle cx="67" cy="52.4" r="1.1" fill="#FFFFFF" />
+                </g>
+
+                <g id="tutor-eyes-happy" class="hidden">
+                  <path d="M42 54.5C43.5 50.5 48.5 50.5 50 54.5" stroke="#059669" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M62 54.5C63.5 50.5 68.5 50.5 70 54.5" stroke="#059669" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+
+                <ellipse cx="41.5" cy="59.5" rx="3.4" ry="1.8" fill="#FDBA74" fill-opacity="0.65" />
+                <ellipse cx="70.5" cy="59.5" rx="3.4" ry="1.8" fill="#FDBA74" fill-opacity="0.65" />
+
+                <path id="tutor-mouth-smile" d="M50.5 63.5C52.5 66.5 59.5 66.5 61.5 63.5" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" />
+                <ellipse id="tutor-mouth-speaking" class="hidden tutor-mouth-anim" cx="56" cy="64.5" rx="4.2" ry="3.2" fill="#0284C7" />
+
+                <path d="M82 61C79 68.5 71 71 63 70.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="62" cy="70.5" r="2.6" fill="#0284C7" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Expanded Speaking Card Connected Below -->
+          <div class="speaking-center-card mt-[12px]">
+            <div class="flex items-center justify-between gap-2">
+              <span id="spk-cefr" class="cefr-badge cefr-a">A2</span>
+
+              <button
+                id="spk-toggle-meaning-btn"
+                type="button"
+                onclick="toggleSpeakingMeaning()"
+                aria-expanded="false"
+                class="h-[28px] px-3 rounded-[999px] bg-[#F8FAFC] hover:bg-slate-100 text-[#64748B] text-[12px] font-medium inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+              >
+                <i id="spk-meaning-eye-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span id="spk-meaning-btn-label">Xem nghĩa</span>
+              </button>
+            </div>
+
+            <div class="mt-2.5 text-center">
+              <h3 id="spk-word" class="text-[38px] leading-[44px] font-bold text-[#0F172A] tracking-tight">
+                bear
+              </h3>
+              <p id="spk-ipa" class="text-[16px] leading-[22px] font-normal text-[#64748B] mt-1">
+                /beər/
+              </p>
+              <p id="spk-meaning-reveal" class="hidden text-[14.5px] font-semibold text-[#0284C7] mt-1.5 transition-all">
+                mang, chịu đựng
+              </p>
+            </div>
+
+            <div class="mt-[16px] flex items-center justify-center gap-[8px] flex-wrap">
+              <button
+                type="button"
+                onclick="playSamplePronunciation('en-GB', 0.95)"
+                aria-label="Nghe giọng Anh - Anh (UK)"
+                class="h-[32px] px-3 rounded-[999px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#0284C7] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+              >
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>UK</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="playSamplePronunciation('en-US', 0.95)"
+                aria-label="Nghe giọng Anh - Mỹ (US)"
+                class="h-[32px] px-3 rounded-[999px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#0284C7] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+              >
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>US</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="playSamplePronunciation('en-US', 0.65)"
+                aria-label="Nghe phát âm tốc độ chậm"
+                class="h-[32px] px-3 rounded-[999px] bg-[#F1F5F9] hover:bg-slate-200/80 text-[#334155] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+              >
+                <span class="text-[13px] leading-none" aria-hidden="true">🐢</span>
+                <span>Nghe chậm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2.2 Single Center Audio Visualizer -->
+          <div
+            id="spk-center-visualizer"
+            class="h-[44px] my-[16px] w-full flex items-center justify-center gap-[4px]"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <!-- 2.3 Borderless Ambient Glow Record Button & Clean Footer -->
+        <div id="spk-controls-area" class="flex flex-col items-center shrink-0">
+          <button
+            id="spk-record-btn"
+            type="button"
+            onclick="toggleSpeakingRecording()"
+            class="record-btn-idle px-5 flex items-center justify-center active:scale-[0.985] cursor-pointer"
+          >
+            <span id="spk-idle-content" class="inline-flex items-center justify-center gap-2.5">
+              <i data-lucide="mic" class="w-[22px] h-[22px] text-[#0284C7]"></i>
+              <span class="text-[16px] font-semibold text-[#0284C7]">Nhấn để nói</span>
+            </span>
+
+            <span id="spk-listening-content" class="hidden inline-flex items-center justify-center">
+              <span class="w-[8px] h-[8px] rounded-full bg-[#0284C7] rec-dot-pulse mr-2.5 shrink-0"></span>
+              <span class="text-[16px] font-semibold text-[#0284C7]">Đang nghe...</span>
+              <span class="text-[13px] font-medium text-[#64748B] ml-[10px]">Chạm để xong</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onclick="skipSpeakingWord()"
+            class="mt-[16px] py-1 px-3 text-[13px] font-medium text-[#64748B] hover:text-ink-secondary transition cursor-pointer"
+          >
+            Hiện chưa thể nói (Bỏ qua)
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 3. Bottom Feedback Drawer -->
+      <aside
+        id="spk-drawer-success"
+        aria-label="Kết quả phát âm chính xác"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#ECFDF5] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#059669]">
+            <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 id="spk-success-title" class="text-[18px] font-bold leading-snug">
+              Chính xác! (Độ chuẩn 96%)
+            </h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="replayUserRecording()"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#D1FAE5] hover:bg-emerald-200 text-[#065F46] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe lại</span>
+          </button>
+        </div>
+
+        <p id="spk-success-meaning" class="text-[14px] font-medium text-[#065F46] mt-2">
+          Nghĩa: mang, chịu đựng
+        </p>
+
+        <button
+          id="spk-success-next-btn"
+          type="button"
+          onclick="continueAfterSuccess()"
+          class="mt-4 w-full h-[50px] rounded-[14px] bg-[#10B981] hover:bg-[#059669] text-white text-[15px] font-bold flex items-center justify-center shadow-[0_4px_14px_rgba(16,185,129,0.28)] active:scale-[0.985] transition cursor-pointer"
+        >
+          Tiếp tục
+        </button>
+      </aside>
+
+      <aside
+        id="spk-drawer-warning"
+        aria-label="Phát âm chưa đạt, cần thử lại"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#FFF1F2] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#E11D48]">
+            <i data-lucide="x-circle" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 id="spk-warning-title" class="text-[18px] font-bold text-[#BE123C] leading-snug">
+              Chưa chính xác!
+            </h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="playSamplePronunciation('en-US', 0.85)"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe mẫu</span>
+          </button>
+        </div>
+
+        <p id="spk-warning-hint" class="text-[14px] font-medium text-[#881337] mt-2">
+          Gợi ý phiên âm: <span class="font-bold">/beər/</span>
+        </p>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="retrySpeakingWord()"
+            class="h-[50px] rounded-[14px] bg-[#E11D48] hover:bg-rose-700 text-white text-[14.5px] font-bold flex items-center justify-center shadow-[0_4px_12px_rgba(225,29,72,0.25)] active:scale-[0.985] transition cursor-pointer"
+          >
+            Thử lại
+          </button>
+
+          <button
+            type="button"
+            onclick="skipSpeakingWord()"
+            class="h-[50px] rounded-[14px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[14.5px] font-bold flex items-center justify-center active:scale-[0.985] transition cursor-pointer"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: MÀN HÌNH "BÀI TEST" TỔNG HỢP (DYNAMIC BOTTOM CTA + DRAWERS) -->
+    <!-- =================================================================== -->
+    <section id="view-test" class="hidden flex-1 flex flex-col min-h-0 bg-canvas relative">
+      <header class="bg-surface h-[54px] px-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button
+            onclick="returnToHub()"
+            aria-label="Quay lại"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-ink-primary hover:bg-slate-100 cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-[17px] font-bold text-ink-primary">Bài test</h2>
+        </div>
+        <span id="qz-progress-text" class="text-[13px] font-bold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-1 rounded-full">1 / 10</span>
+      </header>
+
+      <div class="w-full h-[4px] bg-slate-200 shrink-0">
+        <div id="qz-progress-bar" class="h-full bg-[#0284C7] transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div class="flex-1 p-4 pb-5 flex flex-col justify-between min-h-0 overflow-y-auto custom-scroll">
+        <!-- Question Prompt Card -->
+        <div class="elevation-prompt-card p-4 text-center space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span id="qz-badge" class="cefr-badge cefr-a">A2</span>
+            <span id="qz-skill-tag" class="text-[11px] font-semibold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-0.5 rounded-full">
+              Bài test • Nghe & Nhận diện từ
+            </span>
+          </div>
+          <h3 id="qz-word" class="text-[28px] font-extrabold text-ink-primary">bear</h3>
+          <p id="qz-ipa" class="text-[15px] text-ink-muted">/beər/</p>
+          <div class="pt-0.5 flex justify-center gap-2">
+            <button
+              type="button"
+              onclick="speakQuizWord('en-GB')"
+              class="h-8 px-3.5 rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Giọng UK</span>
+            </button>
+            <button
+              type="button"
+              onclick="speakQuizWord('en-US')"
+              class="h-8 px-3.5 rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Giọng US</span>
+            </button>
+          </div>
+          <div class="inset-progress-track mt-2">
+            <div id="qz-card-progress" class="inset-progress-fill" style="width: 60%; background-color: #F59E0B;"></div>
+          </div>
+        </div>
+
+        <!-- Borderless Answer Cards List -->
+        <div id="qz-options-container" class="space-y-2.5 my-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Dynamic Bottom CTA: Unanswered State ("Bỏ qua câu này") -->
+        <div id="qz-bottom-controls" class="shrink-0 transition-opacity duration-200">
+          <button
+            type="button"
+            onclick="skipQuizQuestion()"
+            class="w-full h-[50px] rounded-[14px] bg-[#FFFFFF] hover:bg-slate-50 text-[#64748B] text-[14px] font-semibold border-0 shadow-[0_4px_12px_rgba(15,23,42,0.05)] active:scale-[0.985] transition cursor-pointer"
+          >
+            Bỏ qua câu này
+          </button>
+        </div>
+      </div>
+
+      <!-- Unified Bottom Feedback Drawer: Quiz Success -->
+      <aside
+        id="qz-drawer-success"
+        aria-label="Kết quả trả lời chính xác"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#ECFDF5] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#059669]">
+            <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 class="text-[18px] font-bold leading-snug">Chính xác!</h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="speakQuizWord('en-US')"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#D1FAE5] hover:bg-emerald-200 text-[#065F46] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe lại</span>
+          </button>
+        </div>
+
+        <p id="qz-success-detail" class="text-[14px] font-medium text-[#065F46] mt-2">
+          Nghĩa: đánh thức, thức
+        </p>
+
+        <button
+          id="qz-success-next-btn"
+          type="button"
+          onclick="advanceQuizAfterFeedback()"
+          class="mt-4 w-full h-[50px] rounded-[14px] bg-[#10B981] hover:bg-[#059669] text-white text-[15px] font-bold flex items-center justify-center shadow-[0_4px_14px_rgba(16,185,129,0.28)] active:scale-[0.985] transition cursor-pointer"
+        >
+          Câu tiếp theo →
+        </button>
+      </aside>
+
+      <!-- Unified Bottom Feedback Drawer: Quiz Error -->
+      <aside
+        id="qz-drawer-error"
+        aria-label="Kết quả trả lời chưa chính xác"
+        class="feedback-drawer feedback-drawer-hidden absolute inset-x-0 bottom-0 bg-[#FFF1F2] z-30"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#E11D48]">
+            <i data-lucide="x-circle" class="w-6 h-6 shrink-0 stroke-[2.25]"></i>
+            <h4 class="text-[18px] font-bold text-[#BE123C] leading-snug">Chưa chính xác!</h4>
+          </div>
+
+          <button
+            type="button"
+            onclick="speakQuizWord('en-US')"
+            class="h-[32px] px-3.5 rounded-[999px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[12.5px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Nghe mẫu</span>
+          </button>
+        </div>
+
+        <p id="qz-error-detail" class="text-[14px] font-medium text-[#881337] mt-2">
+          Đáp án đúng: đánh thức, thức
+        </p>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="retryQuizQuestion()"
+            class="h-[50px] rounded-[14px] bg-[#E11D48] hover:bg-rose-700 text-white text-[14.5px] font-bold flex items-center justify-center shadow-[0_4px_12px_rgba(225,29,72,0.25)] active:scale-[0.985] transition cursor-pointer"
+          >
+            Thử lại
+          </button>
+
+          <button
+            id="qz-error-ack-btn"
+            type="button"
+            onclick="acknowledgeQuizErrorAndNext()"
+            class="h-[50px] rounded-[14px] bg-[#FFE4E6] hover:bg-rose-200/80 text-[#9F1239] text-[14.5px] font-bold flex items-center justify-center active:scale-[0.985] transition cursor-pointer"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODAL TỔNG KẾT BÀI TEST (TEST COMPLETION SUMMARY)                   -->
+    <!-- =================================================================== -->
+    <div id="qz-summary-modal" class="hidden absolute inset-0 bg-slate-900/45 backdrop-blur-xs z-50 flex items-center justify-center p-5">
+      <div class="bg-surface w-full rounded-[24px] p-6 text-center space-y-4 shadow-[0_20px_50px_rgba(15,23,42,0.22)]">
+        <div class="w-16 h-16 rounded-full bg-[#ECFDF5] text-[#10B981] mx-auto flex items-center justify-center">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <div>
+          <h3 class="text-[20px] font-extrabold text-ink-primary">Hoàn tất bài test!</h3>
+          <p id="qz-summary-subtitle" class="text-[13.5px] text-ink-secondary mt-1">
+            Bạn đã hoàn thành toàn bộ câu hỏi kiểm tra từ vựng.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 bg-canvas p-3.5 rounded-[16px]">
+          <div>
+            <span class="text-[11px] font-semibold uppercase text-ink-muted">Số câu đúng</span>
+            <p id="qz-summary-score" class="text-[20px] font-extrabold text-[#10B981] mt-0.5">8 / 10</p>
+          </div>
+          <div>
+            <span class="text-[11px] font-semibold uppercase text-ink-muted">Độ chính xác</span>
+            <p id="qz-summary-accuracy" class="text-[20px] font-extrabold text-[#0284C7] mt-0.5">80%</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeQuizSummaryAndReturn()"
+          class="w-full h-[50px] rounded-[14px] bg-[#0284C7] hover:bg-[#0369A1] text-white text-[14.5px] font-bold shadow-[0_4px_14px_rgba(2,132,199,0.28)] active:scale-[0.985] transition cursor-pointer"
+        >
+          Về danh sách Từ của bạn
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM SHEETS (BATCH SIZE, SORT, FOLDER)                            -->
+    <!-- =================================================================== -->
+    <div id="batch-sheet-backdrop" onclick="toggleBatchSizeSheet(false)" class="hidden absolute inset-0 bg-slate-900/35 backdrop-blur-xs z-40"></div>
+    <aside id="batch-sheet" aria-label="Chọn số lượng từ mỗi phiên học" class="hidden absolute inset-x-0 bottom-0 bg-surface rounded-t-[24px] p-4 pb-6 z-50 shadow-[0_-10px_40px_rgba(15,23,42,0.16)]">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div>
+          <h3 class="text-[16px] font-bold text-ink-primary">Số lượng từ mỗi phiên học</h3>
+          <p class="text-[12px] text-ink-muted">Ưu tiên từ có thanh tiến trình đỏ & vàng vào học trước</p>
+        </div>
+        <button onclick="toggleBatchSizeSheet(false)" aria-label="Đóng" class="w-8 h-8 rounded-full bg-canvas text-ink-secondary flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="batch-size-options" class="space-y-2"></div>
+    </aside>
+
+    <div id="sort-sheet-backdrop" onclick="toggleSortSheet(false)" class="hidden absolute inset-0 bg-slate-900/35 backdrop-blur-xs z-40"></div>
+    <aside id="sort-sheet" aria-label="Sắp xếp danh sách từ vựng" class="hidden absolute inset-x-0 bottom-0 bg-surface rounded-t-[24px] p-4 pb-6 z-50 shadow-[0_-10px_40px_rgba(15,23,42,0.16)]">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 class="text-[16px] font-bold text-ink-primary">Sắp xếp danh sách từ</h3>
+        <button onclick="toggleSortSheet(false)" aria-label="Đóng" class="w-8 h-8 rounded-full bg-canvas text-ink-secondary flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="sort-options-list" class="space-y-2"></div>
+    </aside>
+
+    <div id="folder-sheet-backdrop" onclick="toggleFolderSheet(false)" class="hidden absolute inset-0 bg-slate-900/35 backdrop-blur-xs z-40"></div>
+    <aside id="folder-sheet" aria-label="Chọn thư mục từ vựng" class="hidden absolute inset-x-0 bottom-0 bg-surface rounded-t-[24px] p-4 pb-6 z-50 shadow-[0_-10px_40px_rgba(15,23,42,0.16)]">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 class="text-[16px] font-bold text-ink-primary">Thư mục từ vựng</h3>
+        <button onclick="toggleFolderSheet(false)" aria-label="Đóng" class="w-8 h-8 rounded-full bg-canvas text-ink-secondary flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="folder-options-list" class="space-y-2"></div>
+    </aside>
+
+    <!-- GLOBAL TOAST FEEDBACK (LIGHT MODE FLOATING PILL) -->
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none opacity-0 transition-all duration-200 absolute bottom-[88px] left-1/2 -translate-x-1/2 z-[60] w-max max-w-[356px]">
+      <div
+        id="toast-box"
+        style="background-color: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #0F172A; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);"
+        class="px-[18px] py-[10px] rounded-[999px] border-0 text-[13.5px] font-semibold flex items-center gap-2.5"
+      >
+        <!-- Default Check Badge (#E0F2FE / #0284C7) -->
+        <span id="toast-badge-default" style="background-color: #E0F2FE; color: #0284C7;" class="w-[20px] h-[20px] rounded-full inline-flex items-center justify-center shrink-0">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <!-- Delete Badge (#FFE4E6 / #E11D48) -->
+        <span id="toast-badge-delete" style="background-color: #FFE4E6; color: #E11D48;" class="hidden w-[20px] h-[20px] rounded-full items-center justify-center shrink-0">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+        </span>
+        <!-- Warning Badge (#FEF3C7 / #D97706) -->
+        <span id="toast-badge-warning" style="background-color: #FEF3C7; color: #D97706;" class="hidden w-[20px] h-[20px] rounded-full text-[12px] font-extrabold items-center justify-center shrink-0">!</span>
+        <span id="toast-msg" class="leading-snug">Thông báo</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // =====================================================================
+    // 1. VOCABULARY DATASET (18 WORDS: 10 CẦN ÔN TẬP + 8 ĐÃ THUỘC)
+    // =====================================================================
+    let vocabList = [
+      {
+        id: 'w-1',
+        word: 'bear',
+        ipa: '/beər/',
+        cefr: 'A2',
+        pos: 'Ngoại động từ',
+        meaning: 'mang, chịu đựng',
+        exampleEn: "She couldn't bear the pain any longer.",
+        exampleVi: 'Cô ấy không thể chịu đựng cơn đau thêm nữa.',
+        folder: 'ielts',
+        progress: 18
+      },
+      {
+        id: 'w-2',
+        word: 'diligent',
+        ipa: '/ˈdɪlɪdʒənt/',
+        cefr: 'C1',
+        pos: 'Tính từ',
+        meaning: 'siêng năng, cần cù',
+        exampleEn: 'She is a diligent student who never misses a deadline.',
+        exampleVi: 'Cô ấy là một sinh viên cần cù không bao giờ trễ hạn.',
+        folder: 'ielts',
+        progress: 25
+      },
+      {
+        id: 'w-3',
+        word: 'arise',
+        ipa: '/əˈraɪz/',
+        cefr: 'B2',
+        pos: 'Nội động từ',
+        meaning: 'phát sinh, nảy sinh',
+        exampleEn: 'New opportunities will arise if you stay persistent.',
+        exampleVi: 'Những cơ hội mới sẽ phát sinh nếu bạn kiên trì.',
+        folder: 'ielts',
+        progress: 65
+      },
+      {
+        id: 'w-4',
+        word: 'clarify',
+        ipa: '/ˈklærəfaɪ/',
+        cefr: 'B2',
+        pos: 'Ngoại động từ',
+        meaning: 'làm rõ, giải thích',
+        exampleEn: 'Could you clarify your main point for the team?',
+        exampleVi: 'Bạn có thể làm rõ luận điểm chính cho cả nhóm không?',
+        folder: 'ielts',
+        progress: 75
+      },
+      {
+        id: 'w-5',
+        word: 'beat',
+        ipa: '/biːt/',
+        cefr: 'A2',
+        pos: 'Ngoại động từ',
+        meaning: 'đánh đập, đấm',
+        exampleEn: 'He beat the drum loudly during the parade.',
+        exampleVi: 'Anh ấy đánh trống vang dội trong suốt buổi diễu hành.',
+        folder: 'comm',
+        progress: 20
+      },
+      {
+        id: 'w-6',
+        word: 'alight',
+        ipa: '/əˈlaɪt/',
+        cefr: 'C1',
+        pos: 'Nội động từ',
+        meaning: 'xuống, bước xuống',
+        exampleEn: 'Passengers must alight from the train at the next station.',
+        exampleVi: 'Hành khách phải xuống tàu ở nhà ga kế tiếp.',
+        folder: 'ielts',
+        progress: 30
+      },
+      {
+        id: 'w-7',
+        word: 'awake',
+        ipa: '/əˈweɪk/',
+        cefr: 'B1',
+        pos: 'Động từ',
+        meaning: 'đánh thức, thức',
+        exampleEn: 'I usually awake early before the sun rises.',
+        exampleVi: 'Tôi thường thức dậy sớm trước khi mặt trời mọc.',
+        folder: 'comm',
+        progress: 55
+      },
+      {
+        id: 'w-8',
+        word: 'abundant',
+        ipa: '/əˈbʌndənt/',
+        cefr: 'B2',
+        pos: 'Tính từ',
+        meaning: 'dồi dào, phong phú',
+        exampleEn: 'The region has abundant natural resources.',
+        exampleVi: 'Khu vực này có nguồn tài nguyên thiên nhiên dồi dào.',
+        folder: 'ielts',
+        progress: 70
+      },
+      {
+        id: 'w-9',
+        word: 'feasible',
+        ipa: '/ˈfiːzəbl/',
+        cefr: 'C1',
+        pos: 'Tính từ',
+        meaning: 'khả thi, thực hiện được',
+        exampleEn: 'This plan seems economically feasible.',
+        exampleVi: 'Kế hoạch này có vẻ khả thi về mặt kinh tế.',
+        folder: 'ielts',
+        progress: 25
+      },
+      {
+        id: 'w-10',
+        word: 'hesitate',
+        ipa: '/ˈhezɪteɪt/',
+        cefr: 'B2',
+        pos: 'Nội động từ',
+        meaning: 'do dự, ngập ngừng',
+        exampleEn: 'Do not hesitate to contact me if you need help.',
+        exampleVi: 'Đừng ngần ngại liên hệ với tôi nếu bạn cần giúp đỡ.',
+        folder: 'comm',
+        progress: 60
+      },
+      // 8 Mastered words (100% Solid Emerald Green #10B981)
+      {
+        id: 'w-11',
+        word: 'be',
+        ipa: '/biː/',
+        cefr: 'A1',
+        pos: 'Động từ',
+        meaning: 'thì, là, ở',
+        exampleEn: 'They will be at the library tomorrow morning.',
+        exampleVi: 'Họ sẽ ở thư viện vào sáng ngày mai.',
+        folder: 'comm',
+        progress: 100
+      },
+      {
+        id: 'w-12',
+        word: 'accurate',
+        ipa: '/ˈækjərət/',
+        cefr: 'B1',
+        pos: 'Tính từ',
+        meaning: 'chính xác, đúng đắn',
+        exampleEn: 'The weather forecast was remarkably accurate.',
+        exampleVi: 'Dự báo thời tiết chính xác một cách đáng kinh ngạc.',
+        folder: 'ielts',
+        progress: 100
+      },
+      {
+        id: 'w-13',
+        word: 'benefit',
+        ipa: '/ˈbenɪfɪt/',
+        cefr: 'A2',
+        pos: 'Danh từ',
+        meaning: 'lợi ích, phúc lợi',
+        exampleEn: 'Regular exercise brings many health benefits.',
+        exampleVi: 'Tập thể dục đều đặn mang lại nhiều lợi ích sức khỏe.',
+        folder: 'comm',
+        progress: 100
+      },
+      {
+        id: 'w-14',
+        word: 'confident',
+        ipa: '/ˈkɒnfɪdənt/',
+        cefr: 'B1',
+        pos: 'Tính từ',
+        meaning: 'tự tin, tin chắc',
+        exampleEn: 'She felt confident before the English presentation.',
+        exampleVi: 'Cô ấy cảm thấy tự tin trước buổi thuyết trình tiếng Anh.',
+        folder: 'comm',
+        progress: 100
+      },
+      {
+        id: 'w-15',
+        word: 'genuine',
+        ipa: '/ˈdʒenjuɪn/',
+        cefr: 'B2',
+        pos: 'Tính từ',
+        meaning: 'thành thật, chính hãng',
+        exampleEn: 'He showed genuine interest in Vietnamese culture.',
+        exampleVi: 'Anh ấy thể hiện sự quan tâm chân thành đến văn hóa Việt Nam.',
+        folder: 'comm',
+        progress: 100
+      },
+      {
+        id: 'w-16',
+        word: 'accomplish',
+        ipa: '/əˈkʌmplɪʃ/',
+        cefr: 'B2',
+        pos: 'Ngoại động từ',
+        meaning: 'hoàn thành, đạt được',
+        exampleEn: 'We accomplished all our goals ahead of schedule.',
+        exampleVi: 'Chúng tôi đã hoàn thành mọi mục tiêu trước thời hạn.',
+        folder: 'ielts',
+        progress: 100
+      },
+      {
+        id: 'w-17',
+        word: 'inevitable',
+        ipa: '/ɪnˈevɪtəbl/',
+        cefr: 'C1',
+        pos: 'Tính từ',
+        meaning: 'không thể tránh khỏi',
+        exampleEn: 'Technological change is inevitable in modern society.',
+        exampleVi: 'Sự thay đổi công nghệ là điều tất yếu trong xã hội hiện đại.',
+        folder: 'ielts',
+        progress: 100
+      },
+      {
+        id: 'w-18',
+        word: 'elaborate',
+        ipa: '/ɪˈlæbəreɪt/',
+        cefr: 'C1',
+        pos: 'Động từ',
+        meaning: 'trình bày chi tiết',
+        exampleEn: 'Please elaborate on your proposal during the meeting.',
+        exampleVi: 'Vui lòng trình bày chi tiết đề xuất của bạn trong cuộc họp.',
+        folder: 'ielts',
+        progress: 100
+      }
+    ];
+
+    // 4 Semantic Mode Cards
+    const modeCardsData = [
+      {
+        key: 'flashcard',
+        label: 'Flashcard',
+        description: 'Lật thẻ ghi nhớ',
+        customSvg: `
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="13" height="14" rx="2.5"></rect>
+            <path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h8A2.5 2.5 0 0 1 21 5.5v11A2.5 2.5 0 0 1 18.5 19H16"></path>
+          </svg>
+        `
+      },
+      {
+        key: 'spelling',
+        label: 'Tập viết',
+        description: 'Ghép chữ cái & chính tả',
+        lucideIcon: 'keyboard'
+      },
+      {
+        key: 'speaking',
+        label: 'Tập nói',
+        description: 'Luyện nói & phát âm',
+        lucideIcon: 'mic'
+      },
+      {
+        key: 'test',
+        label: 'Bài test',
+        description: 'Kiểm tra tổng hợp',
+        lucideIcon: 'clipboard-check'
+      }
+    ];
+
+    const sortOptions = [
+      { key: 'default', label: 'Mặc định (Mới thêm gần đây)', shortLabel: 'Sắp xếp' },
+      { key: 'urgent', label: 'Cần ôn gấp (Mức nhớ thấp nhất trước)', shortLabel: 'Cần ôn gấp' },
+      { key: 'az', label: 'Bảng chữ cái (A → Z)', shortLabel: 'A → Z' },
+      { key: 'cefr', label: 'Trình độ CEFR (A1 → C2)', shortLabel: 'CEFR' }
+    ];
+
+    const batchSizes = [
+      { value: 10, label: 'Học 10 từ', tag: 'Mặc định • Ôn nhanh 3 phút' },
+      { value: 15, label: 'Học 15 từ', tag: 'Tiêu chuẩn • Tối ưu trí nhớ' },
+      { value: 20, label: 'Học 20 từ', tag: 'Tăng cường' },
+      { value: 30, label: 'Học 30 từ', tag: 'Chuyên sâu' },
+      { value: 'all', label: 'Học tất cả', tag: 'Toàn bộ danh sách hiện tại' }
+    ];
+
+    // Hub State
+    let activeHubTab = 'review';
+    let activeFolder = 'all';
+    let activeMode = 'speaking';
+    let activeSort = 'default';
+    let isSelectionMode = false;
+    let selectedWordIds = [];
+    let sessionBatchLimit = 10;
+
+    let longPressTimer = null;
+    let didLongPressTrigger = false;
+
+    // Flashcard State
+    let fcQueue = [];
+    let fcIndex = 0;
+    let fcIsFlipped = false;
+    let fcAutoFlipTimer = null;
+
+    // Spelling State
+    let spQueue = [];
+    let spIndex = 0;
+    let spScore = 0;
+    let spSlots = [];
+    let spTiles = [];
+    let spLocked = false;
+
+    // Speaking State (v2.0 Vertical Center Stage)
+    let spkQueue = [];
+    let spkIndex = 0;
+    let spkIsRecording = false;
+    let spkMeaningVisible = false;
+    let spkVisualizerInterval = null;
+    let spkAutoStopTimer = null;
+    let spkRecognition = null;
+    let spkMediaRecorder = null;
+    let spkAudioChunks = [];
+    let spkLastRecordedUrl = null;
+    let spkAudioContext = null;
+    let spkMediaStream = null;
+    let spkCapturedTranscript = '';
+
+    // Comprehensive Test State
+    let qzQueue = [];
+    let qzIndex = 0;
+    let qzScore = 0;
+    let qzCurrentCorrectAnswer = '';
+    let qzQuestionLocked = false;
+    let qzHadMistakeOnCurrent = false;
+
+    // =====================================================================
+    // 2. SOLID SINGLE-COLOR PROGRESS BAR & SPEECH HELPERS
+    // =====================================================================
+    function getSolidProgressColor(progress) {
+      if (progress >= 100) return '#10B981';
+      if (progress >= 50) return '#F59E0B';
+      return '#F43F5E';
+    }
+
+    function renderInsetProgressBar(progress) {
+      const solidColor = getSolidProgressColor(progress);
+      return `
+        <div class="inset-progress-track" aria-label="Mức độ ghi nhớ ${progress}%">
+          <div class="inset-progress-fill" style="width: ${progress}%; background-color: ${solidColor};"></div>
+        </div>
+      `;
+    }
+
+    function renderCEFRBadge(cefr) {
+      if (!cefr) return '';
+      const lvl = cefr.toUpperCase();
+      let cls = 'cefr-a';
+      if (lvl.startsWith('B')) cls = 'cefr-b';
+      if (lvl.startsWith('C')) cls = 'cefr-c';
+      return `<span class="cefr-badge ${cls}">${lvl}</span>`;
+    }
+
+    function speakText(text, lang = 'en-US', rate = 0.94, onStartCb = null, onEndCb = null) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = rate;
+        if (onStartCb) u.onstart = onStartCb;
+        if (onEndCb) {
+          u.onend = onEndCb;
+          u.onerror = onEndCb;
+        }
+        window.speechSynthesis.speak(u);
+      } else if (onEndCb) {
+        setTimeout(onEndCb, 800);
+      }
+    }
+
+    // =====================================================================
+    // 3. TOP 4-CARD MODE SELECTOR BAR (HIGH-CONTRAST GRADIENT ACTIVE)
+    // =====================================================================
+    function renderModeSelectorCards() {
+      const grid = document.getElementById('mode-cards-grid');
+      const hintEl = document.getElementById('active-mode-hint');
+      const currentModeObj = modeCardsData.find(m => m.key === activeMode);
+      if (hintEl && currentModeObj) {
+        hintEl.textContent = currentModeObj.description;
+      }
+
+      grid.innerHTML = modeCardsData.map(m => {
+        const isActive = activeMode === m.key;
+        const iconMarkup = m.customSvg
+          ? m.customSvg
+          : `<i data-lucide="${m.lucideIcon}" class="w-[18px] h-[18px]"></i>`;
+
+        return `
+          <button
+            type="button"
+            role="radio"
+            aria-checked="${isActive}"
+            onclick="selectStudyMode('${m.key}')"
+            class="${isActive ? 'mode-card-active' : 'mode-card-inactive hover:bg-slate-50'} py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer"
+          >
+            <div
+              style="${isActive ? 'background-color: rgba(255, 255, 255, 0.22);' : ''}"
+              class="w-[36px] h-[36px] rounded-[11px] ${isActive ? 'text-[#FFFFFF]' : 'bg-canvas text-[#334155]'} flex items-center justify-center"
+            >
+              ${iconMarkup}
+            </div>
+            <span class="text-[13px] ${isActive ? 'font-bold text-[#FFFFFF]' : 'font-semibold text-[#334155]'} leading-tight">
+              ${m.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectStudyMode(modeKey) {
+      activeMode = modeKey;
+      renderModeSelectorCards();
+    }
+
+    // =====================================================================
+    // 4. VOCABULARY LIST, SEARCH, SORT & SELECTION MODE
+    // =====================================================================
+    const cefrRank = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+
+    function getFilteredWords() {
+      const searchInput = document.getElementById('hub-search-input');
+      const query = searchInput.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('hub-search-clear');
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+
+      let list = vocabList.filter(w =>
+        activeHubTab === 'review' ? w.progress < 100 : w.progress >= 100
+      );
+
+      if (activeFolder !== 'all') {
+        list = list.filter(w => w.folder === activeFolder);
+      }
+
+      if (query) {
+        list = list.filter(w =>
+          w.word.toLowerCase().includes(query) ||
+          w.meaning.toLowerCase().includes(query)
+        );
+      }
+
+      if (activeSort === 'urgent') {
+        list = [...list].sort((a, b) => a.progress - b.progress);
+      } else if (activeSort === 'az') {
+        list = [...list].sort((a, b) => a.word.localeCompare(b.word));
+      } else if (activeSort === 'cefr') {
+        list = [...list].sort((a, b) => (cefrRank[a.cefr] || 99) - (cefrRank[b.cefr] || 99));
+      }
+
+      return list;
+    }
+
+    function renderWordList() {
+      const reviewWords = vocabList.filter(w => w.progress < 100 && (activeFolder === 'all' || w.folder === activeFolder));
+      const masteredWords = vocabList.filter(w => w.progress >= 100 && (activeFolder === 'all' || w.folder === activeFolder));
+
+      document.getElementById('review-tab-count').textContent = reviewWords.length;
+      document.getElementById('mastered-tab-count').textContent = masteredWords.length;
+
+      const folderTotal = activeFolder === 'all'
+        ? vocabList.length
+        : vocabList.filter(w => w.folder === activeFolder).length;
+
+      const folderNames = {
+        all: `Tất cả (${folderTotal})`,
+        ielts: `IELTS (${folderTotal})`,
+        comm: `Giao tiếp (${folderTotal})`
+      };
+      document.getElementById('active-folder-label').textContent = folderNames[activeFolder];
+
+      const currentTabTotal = activeHubTab === 'review' ? reviewWords.length : masteredWords.length;
+      document.getElementById('hub-search-input').placeholder = `Tìm trong ${currentTabTotal} từ...`;
+
+      const filtered = getFilteredWords();
+      const container = document.getElementById('word-list-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="elevation-word-card p-6 text-center mt-2">
+            <p class="text-[14px] font-semibold text-ink-primary">Không tìm thấy từ vựng phù hợp</p>
+            <p class="text-[12.5px] text-ink-muted mt-1">
+              ${activeHubTab === 'mastered'
+                ? 'Hoàn thành luyện tập để đưa từ đạt mốc Đã thuộc (100%).'
+                : 'Thử đổi thư mục hoặc từ khóa tìm kiếm.'}
+            </p>
+          </div>
+        `;
+        syncSelectionUI();
+        return;
+      }
+
+      /* Selected Word Card styling preserved 100% */
+      container.innerHTML = filtered.map(item => {
+        const isChecked = selectedWordIds.includes(item.id);
+        return `
+          <article
+            onpointerdown="startCardLongPress('${item.id}')"
+            onpointerup="cancelCardLongPress()"
+            onpointerleave="cancelCardLongPress()"
+            onpointercancel="cancelCardLongPress()"
+            onclick="handleWordCardClick('${item.id}')"
+            class="elevation-word-card p-3.5 ${isChecked ? 'ring-2 ring-[#10B981] bg-[#ECFDF5]/35' : 'hover:bg-slate-50/70'} active:scale-[0.995] transition cursor-pointer select-none"
+          >
+            <div class="flex items-center gap-3">
+              ${isSelectionMode ? `
+                <span class="w-5 h-5 rounded-[6px] flex items-center justify-center shrink-0 transition ${isChecked ? 'bg-[#059669] text-white' : 'bg-canvas border border-slate-300 text-transparent'}">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                </span>
+              ` : ''}
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${renderCEFRBadge(item.cefr)}
+                  <h3 class="text-[17px] leading-[22px] font-bold text-ink-primary">${item.word}</h3>
+                  <span class="text-[14px] text-ink-muted">${item.ipa}</span>
+                </div>
+
+                <p class="text-[14px] leading-[20px] text-ink-secondary mt-1 mb-[10px] truncate">
+                  ${item.meaning}
+                </p>
+              </div>
+
+              <button
+                onpointerdown="event.stopPropagation()"
+                onclick="event.stopPropagation(); speakText('${item.word}', 'en-US')"
+                aria-label="Phát âm từ ${item.word}"
+                class="w-[36px] h-[36px] rounded-full bg-[#E0F2FE] hover:bg-sky-200 text-[#0284C7] flex items-center justify-center shrink-0 mb-1.5 active:scale-90 transition cursor-pointer"
+              >
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            ${renderInsetProgressBar(item.progress)}
+          </article>
+        `;
+      }).join('');
+
+      syncSelectionUI();
+      lucide.createIcons();
+    }
+
+    function startCardLongPress(id) {
+      didLongPressTrigger = false;
+      clearTimeout(longPressTimer);
+      longPressTimer = setTimeout(() => {
+        didLongPressTrigger = true;
+        if (!isSelectionMode) isSelectionMode = true;
+        if (!selectedWordIds.includes(id)) selectedWordIds.push(id);
+        renderWordList();
+        showToast('Đã bật chế độ Tự chọn từ');
+      }, 450);
+    }
+
+    function cancelCardLongPress() {
+      clearTimeout(longPressTimer);
+    }
+
+    function handleWordCardClick(id) {
+      if (didLongPressTrigger) {
+        didLongPressTrigger = false;
+        return;
+      }
+
+      if (isSelectionMode) {
+        const idx = selectedWordIds.indexOf(id);
+        if (idx > -1) selectedWordIds.splice(idx, 1);
+        else selectedWordIds.push(id);
+        renderWordList();
+      } else {
+        const item = vocabList.find(w => w.id === id);
+        if (item) {
+          speakText(item.word, 'en-US');
+          showToast(`[${item.cefr}] ${item.word} (${item.progress}%) — ${item.meaning}`);
+        }
+      }
+    }
+
+    function enterSelectionMode() {
+      isSelectionMode = true;
+      renderWordList();
+    }
+
+    function clearAllSelections() {
+      selectedWordIds = [];
+      isSelectionMode = false;
+      renderWordList();
+    }
+
+    function selectFirstTenWords() {
+      const visible = getFilteredWords();
+      const topTen = visible.slice(0, 10).map(w => w.id);
+      selectedWordIds = topTen;
+      isSelectionMode = true;
+      renderWordList();
+      showToast(`Đã tích chọn ${topTen.length} từ đầu danh sách`);
+    }
+
+    function deleteSelectedWords() {
+      if (selectedWordIds.length === 0) {
+        showToast('Hãy tích chọn ít nhất 1 từ để xóa', 'warning');
+        return;
+      }
+      const deletedCount = selectedWordIds.length;
+      vocabList = vocabList.filter(w => !selectedWordIds.includes(w.id));
+      selectedWordIds = [];
+      isSelectionMode = false;
+      renderWordList();
+      showToast(`Đã xóa ${deletedCount} từ khỏi kho từ`, 'delete');
+    }
+
+    function syncSelectionUI() {
+      const toolbarDefault = document.getElementById('toolbar-default');
+      const toolbarSelecting = document.getElementById('toolbar-selecting');
+      const bottomDefaultBtn = document.getElementById('bottom-scope-default-btn');
+      const bottomCustomPill = document.getElementById('bottom-scope-custom-pill');
+      const countSpan = document.getElementById('custom-selected-count');
+
+      if (isSelectionMode) {
+        toolbarDefault.classList.add('hidden');
+        toolbarSelecting.classList.remove('hidden');
+        toolbarSelecting.classList.add('flex');
+      } else {
+        toolbarDefault.classList.remove('hidden');
+        toolbarSelecting.classList.add('hidden');
+        toolbarSelecting.classList.remove('flex');
+      }
+
+      if (selectedWordIds.length >= 1) {
+        bottomDefaultBtn.classList.add('hidden');
+        bottomCustomPill.classList.remove('hidden');
+        bottomCustomPill.classList.add('flex');
+        countSpan.textContent = selectedWordIds.length;
+      } else {
+        bottomDefaultBtn.classList.remove('hidden');
+        bottomCustomPill.classList.add('hidden');
+        bottomCustomPill.classList.remove('flex');
+      }
+    }
+
+    function switchHubTab(tab) {
+      activeHubTab = tab;
+      selectedWordIds = [];
+      isSelectionMode = false;
+
+      const tabReview = document.getElementById('hub-tab-review');
+      const tabMastered = document.getElementById('hub-tab-mastered');
+      const indReview = document.getElementById('indicator-review');
+      const indMastered = document.getElementById('indicator-mastered');
+
+      if (tab === 'review') {
+        tabReview.className = 'h-full text-[13px] font-semibold text-[#0284C7] flex items-center justify-center relative transition cursor-pointer';
+        tabMastered.className = 'h-full text-[13px] font-semibold text-ink-muted hover:text-ink-primary flex items-center justify-center relative transition cursor-pointer';
+        indReview.classList.remove('hidden');
+        indMastered.classList.add('hidden');
+      } else {
+        tabMastered.className = 'h-full text-[13px] font-semibold text-[#0284C7] flex items-center justify-center relative transition cursor-pointer';
+        tabReview.className = 'h-full text-[13px] font-semibold text-ink-muted hover:text-ink-primary flex items-center justify-center relative transition cursor-pointer';
+        indMastered.classList.remove('hidden');
+        indReview.classList.add('hidden');
+      }
+      renderWordList();
+    }
+
+    function clearHubSearch() {
+      const input = document.getElementById('hub-search-input');
+      input.value = '';
+      renderWordList();
+      input.focus();
+    }
+
+    // =====================================================================
+    // 5. BOTTOM SHEETS (BATCH SIZE, SORT, FOLDER)
+    // =====================================================================
+    function toggleBatchSizeSheet(show) {
+      const backdrop = document.getElementById('batch-sheet-backdrop');
+      const sheet = document.getElementById('batch-sheet');
+      if (show) {
+        document.getElementById('batch-size-options').innerHTML = batchSizes.map(b => {
+          const isSelected = sessionBatchLimit === b.value;
+          return `
+            <button
+              onclick="selectBatchLimit(${typeof b.value === 'string' ? `'${b.value}'` : b.value})"
+              class="w-full p-3.5 rounded-[14px] ${isSelected ? 'bg-[#E0F2FE]' : 'bg-subsurface hover:bg-slate-100'} flex items-center justify-between text-left transition cursor-pointer"
+            >
+              <div>
+                <p class="text-[14px] font-bold ${isSelected ? 'text-[#0284C7]' : 'text-ink-primary'}">${b.label}</p>
+                <p class="text-[11.5px] text-ink-muted mt-0.5">${b.tag}</p>
+              </div>
+              ${isSelected ? `<i data-lucide="check-circle-2" class="w-5 h-5 text-[#0284C7]"></i>` : ''}
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons();
+        backdrop.classList.remove('hidden');
+        sheet.classList.remove('hidden');
+      } else {
+        backdrop.classList.add('hidden');
+        sheet.classList.add('hidden');
+      }
+    }
+
+    function selectBatchLimit(val) {
+      sessionBatchLimit = val;
+      document.getElementById('session-limit-label').textContent = val === 'all' ? 'Học tất cả' : `Học ${val} từ`;
+      toggleBatchSizeSheet(false);
+      showToast(`Đã chọn: ${val === 'all' ? 'Học tất cả từ' : 'Học ' + val + ' từ'}`);
+    }
+
+    function toggleSortSheet(show) {
+      const backdrop = document.getElementById('sort-sheet-backdrop');
+      const sheet = document.getElementById('sort-sheet');
+      if (show) {
+        document.getElementById('sort-options-list').innerHTML = sortOptions.map(s => {
+          const isSelected = activeSort === s.key;
+          return `
+            <button
+              onclick="selectSortOption('${s.key}')"
+              class="w-full p-3.5 rounded-[14px] ${isSelected ? 'bg-[#E0F2FE] text-[#0284C7]' : 'bg-subsurface hover:bg-slate-100 text-ink-primary'} flex items-center justify-between text-left transition cursor-pointer"
+            >
+              <span class="text-[13.5px] font-semibold">${s.label}</span>
+              ${isSelected ? `<i data-lucide="check-circle-2" class="w-5 h-5 text-[#0284C7] shrink-0"></i>` : ''}
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons();
+        backdrop.classList.remove('hidden');
+        sheet.classList.remove('hidden');
+      } else {
+        backdrop.classList.add('hidden');
+        sheet.classList.add('hidden');
+      }
+    }
+
+    function selectSortOption(key) {
+      activeSort = key;
+      const found = sortOptions.find(s => s.key === key);
+      document.getElementById('sort-label').textContent = found ? found.shortLabel : 'Sắp xếp';
+      toggleSortSheet(false);
+      renderWordList();
+    }
+
+    function toggleFolderSheet(show) {
+      const backdrop = document.getElementById('folder-sheet-backdrop');
+      const sheet = document.getElementById('folder-sheet');
+      if (show) {
+        const folders = [
+          { key: 'all', name: 'Tất cả từ vựng', count: vocabList.length },
+          { key: 'ielts', name: 'IELTS Academic', count: vocabList.filter(w => w.folder === 'ielts').length },
+          { key: 'comm', name: 'Giao tiếp hàng ngày', count: vocabList.filter(w => w.folder === 'comm').length }
+        ];
+        document.getElementById('folder-options-list').innerHTML = folders.map(f => `
+          <button
+            onclick="selectFolder('${f.key}')"
+            class="w-full p-3.5 rounded-[14px] ${activeFolder === f.key ? 'bg-[#E0F2FE] text-[#0284C7]' : 'bg-subsurface hover:bg-slate-100 text-ink-primary'} flex items-center justify-between text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="folder" class="w-4 h-4 ${activeFolder === f.key ? 'text-[#0284C7]' : 'text-ink-muted'}"></i>
+              <span class="text-[14px] font-semibold">${f.name}</span>
+            </div>
+            <span class="text-[12px] font-bold px-2 py-0.5 rounded-full bg-white/80">${f.count}</span>
+          </button>
+        `).join('');
+        lucide.createIcons();
+        backdrop.classList.remove('hidden');
+        sheet.classList.remove('hidden');
+      } else {
+        backdrop.classList.add('hidden');
+        sheet.classList.add('hidden');
+      }
+    }
+
+    function selectFolder(key) {
+      activeFolder = key;
+      selectedWordIds = [];
+      isSelectionMode = false;
+      toggleFolderSheet(false);
+      renderWordList();
+    }
+
+    // =====================================================================
+    // 6. SESSION QUEUE BUILDER & VIEW NAVIGATION
+    // =====================================================================
+    function buildSessionQueue() {
+      if (selectedWordIds.length >= 1) {
+        return vocabList.filter(w => selectedWordIds.includes(w.id));
+      }
+
+      const pool = getFilteredWords();
+      const prioritized = [...pool].sort((a, b) => a.progress - b.progress);
+      if (sessionBatchLimit === 'all') {
+        return prioritized;
+      }
+      return prioritized.slice(0, sessionBatchLimit);
+    }
+
+    function hideAllViews() {
+      clearTimeout(fcAutoFlipTimer);
+      stopSpeakingAudioCleanup();
+      document.getElementById('view-hub').classList.add('hidden');
+      document.getElementById('view-flashcard').classList.add('hidden');
+      document.getElementById('view-spelling').classList.add('hidden');
+      document.getElementById('view-speaking').classList.add('hidden');
+      document.getElementById('view-test').classList.add('hidden');
+      document.getElementById('qz-summary-modal').classList.add('hidden');
+    }
+
+    function returnToHub() {
+      hideAllViews();
+      document.getElementById('view-hub').classList.remove('hidden');
+      renderWordList();
+    }
+
+    function startStudySession() {
+      const queue = buildSessionQueue();
+      if (queue.length === 0) {
+        showToast('Danh sách trống — chưa có từ vựng để bắt đầu', 'warning');
+        return;
+      }
+
+      if (activeMode === 'flashcard') {
+        startFlashcardSession(queue);
+      } else if (activeMode === 'spelling') {
+        startSpellingSession(queue);
+      } else if (activeMode === 'speaking') {
+        startSpeakingSession(queue);
+      } else {
+        startComprehensiveTestSession(queue);
+      }
+    }
+
+    // =====================================================================
+    // 7. VIEW 2: FLASHCARD REVIEW ("ÔN TẬP")
+    // =====================================================================
+    function startFlashcardSession(words) {
+      hideAllViews();
+      document.getElementById('view-flashcard').classList.remove('hidden');
+      fcQueue = [...words];
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      clearTimeout(fcAutoFlipTimer);
+      fcIsFlipped = false;
+      document.getElementById('fc-flip-inner').classList.remove('is-flipped');
+      document.getElementById('fc-pre-flip-cta').classList.remove('hidden');
+      document.getElementById('fc-rating-controls').classList.add('hidden');
+
+      const total = fcQueue.length;
+      if (fcIndex >= total) {
+        showToast('Hoàn thành phiên ôn tập Flashcard!');
+        returnToHub();
+        return;
+      }
+
+      const item = fcQueue[fcIndex];
+      document.getElementById('fc-progress-text').textContent = `${fcIndex + 1} / ${total}`;
+      document.getElementById('fc-progress-bar').style.width = `${((fcIndex + 1) / total) * 100}%`;
+
+      const cefrClass = item.cefr.startsWith('C') ? 'cefr-c' : item.cefr.startsWith('B') ? 'cefr-b' : 'cefr-a';
+      const frontCefr = document.getElementById('fc-front-cefr');
+      frontCefr.textContent = item.cefr;
+      frontCefr.className = `cefr-badge ${cefrClass}`;
+      document.getElementById('fc-front-pos').textContent = `• ${item.pos}`;
+      document.getElementById('fc-front-word').textContent = item.word;
+      document.getElementById('fc-front-ipa').textContent = item.ipa;
+
+      const backCefr = document.getElementById('fc-back-cefr');
+      backCefr.textContent = item.cefr;
+      backCefr.className = `cefr-badge ${cefrClass}`;
+      document.getElementById('fc-back-word').textContent = item.word;
+      document.getElementById('fc-back-ipa').textContent = item.ipa;
+      document.getElementById('fc-back-meaning').textContent = item.meaning;
+      document.getElementById('fc-back-example-en').textContent = item.exampleEn;
+      document.getElementById('fc-back-example-vi').textContent = item.exampleVi;
+
+      const solidColor = getSolidProgressColor(item.progress);
+      ['fc-front-progress', 'fc-back-progress'].forEach(elId => {
+        const el = document.getElementById(elId);
+        el.style.width = `${item.progress}%`;
+        el.style.backgroundColor = solidColor;
+      });
+
+      if (document.getElementById('fc-auto-audio').checked) {
+        speakText(item.word, 'en-US');
+      }
+
+      if (document.getElementById('fc-auto-flip').checked) {
+        fcAutoFlipTimer = setTimeout(() => {
+          if (!fcIsFlipped) flipFlashcard();
+        }, 3000);
+      }
+      lucide.createIcons();
+    }
+
+    function flipFlashcard() {
+      clearTimeout(fcAutoFlipTimer);
+      fcIsFlipped = !fcIsFlipped;
+      const inner = document.getElementById('fc-flip-inner');
+      if (fcIsFlipped) {
+        inner.classList.add('is-flipped');
+        document.getElementById('fc-pre-flip-cta').classList.add('hidden');
+        document.getElementById('fc-rating-controls').classList.remove('hidden');
+      } else {
+        inner.classList.remove('is-flipped');
+      }
+    }
+
+    function speakCurrentFlashcard() {
+      const item = fcQueue[fcIndex];
+      if (item) speakText(item.word, 'en-US');
+    }
+
+    function speakCurrentFlashcardExample() {
+      const item = fcQueue[fcIndex];
+      if (item) speakText(item.exampleEn, 'en-US');
+    }
+
+    function rateFlashcard(rating) {
+      const item = fcQueue[fcIndex];
+      const targetWord = vocabList.find(w => w.id === item.id);
+
+      if (rating === 'forgot') {
+        if (targetWord) targetWord.progress = 25;
+        item.progress = 25;
+        fcQueue.push(item);
+        showToast(`"${item.word}" → Đỏ (25%, lặp lại cuối phiên)`);
+      } else if (rating === 'hard') {
+        if (targetWord) targetWord.progress = 60;
+        showToast(`"${item.word}" → Vàng cả thanh (60%)`);
+      } else {
+        if (targetWord) targetWord.progress = 100;
+        showToast(`"${item.word}" → Xanh cả thanh (Đã thuộc 100%)`);
+      }
+
+      fcIndex++;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardSettings() {
+      document.getElementById('fc-settings-panel').classList.toggle('hidden');
+    }
+
+    function handleAutoFlipToggle() {
+      if (document.getElementById('fc-auto-flip').checked && !fcIsFlipped) {
+        fcAutoFlipTimer = setTimeout(() => flipFlashcard(), 3000);
+      } else {
+        clearTimeout(fcAutoFlipTimer);
+      }
+    }
+
+    // =====================================================================
+    // 8. VIEW 3: SPELLING & WORD BUILDER ("TẬP VIẾT" + UNIFIED DRAWERS)
+    // =====================================================================
+    function startSpellingSession(words) {
+      hideAllViews();
+      document.getElementById('view-spelling').classList.remove('hidden');
+      spQueue = [...words];
+      spIndex = 0;
+      spScore = 0;
+      loadSpellingWord();
+    }
+
+    function scrambleLetters(word) {
+      if (word.toLowerCase() === 'bear') return ['r', 'e', 'b', 'a'];
+      const arr = word.toLowerCase().split('');
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (arr.join('') === word.toLowerCase() && arr.length > 1) {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      return arr;
+    }
+
+    function hideSpellingFeedbackDrawers() {
+      document.getElementById('sp-bottom-controls').classList.remove('opacity-0', 'pointer-events-none');
+      ['sp-drawer-success', 'sp-drawer-error'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('feedback-drawer-visible');
+        el.classList.add('feedback-drawer-hidden');
+      });
+    }
+
+    function loadSpellingWord() {
+      spLocked = false;
+      hideSpellingFeedbackDrawers();
+
+      const total = spQueue.length;
+      if (spIndex >= total) {
+        showToast(`Hoàn thành Tập viết: Đúng ${spScore}/${total} từ!`);
+        returnToHub();
+        return;
+      }
+
+      const item = spQueue[spIndex];
+      document.getElementById('sp-progress-text').textContent = `${spIndex + 1} / ${total}`;
+      document.getElementById('sp-progress-bar').style.width = `${((spIndex + 1) / total) * 100}%`;
+
+      const cefrClass = item.cefr.startsWith('C') ? 'cefr-c' : item.cefr.startsWith('B') ? 'cefr-b' : 'cefr-a';
+      const badge = document.getElementById('sp-cefr');
+      badge.textContent = item.cefr;
+      badge.className = `cefr-badge ${cefrClass}`;
+
+      document.getElementById('sp-pos').textContent = `• ${item.pos}`;
+      document.getElementById('sp-meaning').textContent = item.meaning;
+      document.getElementById('sp-ipa').textContent = item.ipa;
+
+      const spStrip = document.getElementById('sp-card-progress');
+      spStrip.style.width = `${item.progress}%`;
+      spStrip.style.backgroundColor = getSolidProgressColor(item.progress);
+
+      const letters = item.word.toLowerCase().split('');
+      spSlots = new Array(letters.length).fill(null);
+      spTiles = scrambleLetters(item.word).map(ch => ({ char: ch, used: false }));
+
+      document.getElementById('sp-feedback-hint').textContent = 'Chạm các chữ cái bên dưới để ghép thành từ đúng';
+      document.getElementById('sp-feedback-hint').className = 'text-[12px] font-medium text-ink-muted mt-2.5 h-4';
+
+      renderSpellingBoard();
+      speakText(item.word, 'en-US');
+    }
+
+    function renderSpellingBoard(state = 'neutral') {
+      const slotsEl = document.getElementById('sp-slots-container');
+      const tilesEl = document.getElementById('sp-tiles-container');
+
+      const boxSizeClass = spSlots.length > 7
+        ? 'w-[36px] h-[42px] text-[18px]'
+        : spSlots.length > 5
+          ? 'w-[42px] h-[46px] text-[20px]'
+          : 'w-[48px] h-[52px] text-[22px]';
+
+      slotsEl.innerHTML = spSlots.map((slot, idx) => {
+        let styleCls = 'bg-surface text-ink-primary shadow-[0_2px_8px_rgba(15,23,42,0.06)]';
+        if (state === 'correct') {
+          styleCls = 'bg-[#ECFDF5] text-[#059669]';
+        } else if (state === 'wrong') {
+          styleCls = 'bg-[#FFF1F2] text-[#BE123C]';
+        } else if (!slot) {
+          styleCls = 'bg-subsurface text-ink-muted shadow-inner';
+        }
+
+        return `
+          <button
+            onclick="removeSlotLetter(${idx})"
+            aria-label="Ô ký tự ${idx + 1}"
+            class="${boxSizeClass} rounded-[12px] font-extrabold lowercase flex items-center justify-center transition border-0 ${styleCls} ${slot && !spLocked ? 'cursor-pointer active:scale-95' : 'cursor-default'}"
+          >
+            ${slot ? slot.char : '_'}
+          </button>
+        `;
+      }).join('');
+
+      if (state === 'wrong') {
+        slotsEl.classList.remove('animate-shake');
+        void slotsEl.offsetWidth;
+        slotsEl.classList.add('animate-shake');
+      }
+
+      const tileSizeClass = spTiles.length > 7 ? 'w-[44px] h-[46px] text-[18px]' : 'w-[52px] h-[52px] text-[20px]';
+
+      tilesEl.innerHTML = spTiles.map((tile, tIdx) => `
+        <button
+          onclick="pickLetterTile(${tIdx})"
+          ${tile.used || spLocked ? 'disabled' : ''}
+          class="letter-tile ${tileSizeClass} font-bold lowercase flex items-center justify-center cursor-pointer"
+        >
+          ${tile.char}
+        </button>
+      `).join('');
+    }
+
+    function pickLetterTile(tileIndex) {
+      if (spLocked || spTiles[tileIndex].used) return;
+      const emptySlotIdx = spSlots.findIndex(s => s === null);
+      if (emptySlotIdx === -1) return;
+
+      spTiles[tileIndex].used = true;
+      spSlots[emptySlotIdx] = { char: spTiles[tileIndex].char, tileIndex };
+      renderSpellingBoard();
+
+      if (spSlots.every(s => s !== null)) {
+        validateSpellingAnswer();
+      }
+    }
+
+    function removeSlotLetter(slotIdx) {
+      if (spLocked || !spSlots[slotIdx]) return;
+      const tileIdx = spSlots[slotIdx].tileIndex;
+      spTiles[tileIdx].used = false;
+      spSlots[slotIdx] = null;
+
+      document.getElementById('sp-feedback-hint').textContent = 'Chạm các chữ cái bên dưới để ghép thành từ đúng';
+      document.getElementById('sp-feedback-hint').className = 'text-[12px] font-medium text-ink-muted mt-2.5 h-4';
+      renderSpellingBoard();
+    }
+
+    function validateSpellingAnswer() {
+      const currentItem = spQueue[spIndex];
+      const target = currentItem.word.toLowerCase();
+      const attempt = spSlots.map(s => s.char).join('');
+      const isLast = spIndex >= spQueue.length - 1;
+
+      spLocked = true;
+      document.getElementById('sp-bottom-controls').classList.add('opacity-0', 'pointer-events-none');
+
+      if (attempt === target) {
+        spScore++;
+        const masterWord = vocabList.find(w => w.id === currentItem.id);
+        if (masterWord) {
+          masterWord.progress = masterWord.progress < 60 ? 60 : 100;
+        }
+
+        document.getElementById('sp-feedback-hint').textContent = '';
+        renderSpellingBoard('correct');
+        speakText(target, 'en-US');
+
+        document.getElementById('sp-success-detail').textContent = `Nghĩa: ${currentItem.meaning}`;
+        document.getElementById('sp-success-next-btn').textContent = isLast ? 'Hoàn tất' : 'Tiếp tục';
+
+        const drawer = document.getElementById('sp-drawer-success');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      } else {
+        document.getElementById('sp-feedback-hint').textContent = '';
+        renderSpellingBoard('wrong');
+
+        document.getElementById('sp-error-detail').textContent = `Đáp án đúng: ${currentItem.word} (${currentItem.ipa})`;
+
+        const drawer = document.getElementById('sp-drawer-error');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      }
+      lucide.createIcons();
+    }
+
+    function retrySpellingAttempt() {
+      spLocked = false;
+      hideSpellingFeedbackDrawers();
+      spTiles.forEach(t => (t.used = false));
+      spSlots = new Array(spSlots.length).fill(null);
+      document.getElementById('sp-feedback-hint').textContent = 'Chạm các chữ cái bên dưới để ghép thành từ đúng';
+      document.getElementById('sp-feedback-hint').className = 'text-[12px] font-medium text-ink-muted mt-2.5 h-4';
+      renderSpellingBoard('neutral');
+    }
+
+    function advanceSpellingAfterFeedback() {
+      spIndex++;
+      loadSpellingWord();
+    }
+
+    function useSpellingHint() {
+      if (spLocked) return;
+      const targetChars = spQueue[spIndex].word.toLowerCase().split('');
+      let targetSlotIdx = spSlots.findIndex((s, i) => !s || s.char !== targetChars[i]);
+      if (targetSlotIdx === -1) return;
+
+      if (spSlots[targetSlotIdx] !== null) {
+        spTiles[spSlots[targetSlotIdx].tileIndex].used = false;
+        spSlots[targetSlotIdx] = null;
+      }
+
+      const neededChar = targetChars[targetSlotIdx];
+      let tileIdx = spTiles.findIndex(t => !t.used && t.char === neededChar);
+      if (tileIdx === -1) {
+        const wrongLaterSlot = spSlots.findIndex((s, i) => i > targetSlotIdx && s && s.char === neededChar);
+        if (wrongLaterSlot !== -1) {
+          tileIdx = spSlots[wrongLaterSlot].tileIndex;
+          spSlots[wrongLaterSlot] = null;
+        }
+      }
+
+      if (tileIdx !== -1) {
+        spTiles[tileIdx].used = true;
+        spSlots[targetSlotIdx] = { char: neededChar, tileIndex: tileIdx };
+        renderSpellingBoard();
+        if (spSlots.every(s => s !== null)) {
+          validateSpellingAnswer();
+        }
+      }
+    }
+
+    function skipSpellingWord() {
+      if (spLocked) return;
+      spLocked = true;
+      const currentItem = spQueue[spIndex];
+      const target = currentItem.word.toLowerCase();
+
+      spSlots = target.split('').map((ch, idx) => ({ char: ch, tileIndex: idx }));
+      spTiles.forEach(t => (t.used = true));
+      renderSpellingBoard('wrong');
+      speakText(target, 'en-US');
+
+      document.getElementById('sp-bottom-controls').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('sp-error-detail').textContent = `Đáp án đúng: ${currentItem.word} (${currentItem.ipa})`;
+      const drawer = document.getElementById('sp-drawer-error');
+      drawer.classList.remove('feedback-drawer-hidden');
+      drawer.classList.add('feedback-drawer-visible');
+      lucide.createIcons();
+    }
+
+    function speakSpellingWord() {
+      const item = spQueue[spIndex];
+      if (item) speakText(item.word, 'en-US');
+    }
+
+    // =====================================================================
+    // 9. VIEW 4: TẬP NÓI & PHÁT ÂM v2.0 (VERTICAL CENTER STAGE)
+    // =====================================================================
+    const idleWavePattern = [8, 13, 18, 11, 22, 15, 26, 17, 30, 21, 34, 21, 30, 17, 26, 15, 22, 11, 18, 13, 8];
+
+    function initCenterVisualizerBars(isListening = false) {
+      const container = document.getElementById('spk-center-visualizer');
+      if (!container) return;
+      container.innerHTML = idleWavePattern.map(h => `
+        <span
+          class="visualizer-bar ${isListening ? 'bg-[#0284C7]' : 'bg-[#CBD5E1]'}"
+          style="height: ${h}px;"
+        ></span>
+      `).join('');
+    }
+
+    function startSpeakingSession(words) {
+      hideAllViews();
+      document.getElementById('view-speaking').classList.remove('hidden');
+      spkQueue = [...words];
+      spkIndex = 0;
+      loadSpeakingWord();
+    }
+
+    function setAiTutorState(state) {
+      const circle = document.getElementById('ai-tutor-circle');
+      const eyesNormal = document.getElementById('tutor-eyes-normal');
+      const eyesHappy = document.getElementById('tutor-eyes-happy');
+      const mouthSmile = document.getElementById('tutor-mouth-smile');
+      const mouthSpeaking = document.getElementById('tutor-mouth-speaking');
+
+      circle.classList.remove('tutor-speaking', 'tutor-listening', 'tutor-happy');
+      eyesNormal.classList.remove('hidden');
+      eyesHappy.classList.add('hidden');
+      mouthSmile.classList.remove('hidden');
+      mouthSpeaking.classList.add('hidden');
+
+      if (state === 'speaking') {
+        circle.classList.add('tutor-speaking');
+        mouthSmile.classList.add('hidden');
+        mouthSpeaking.classList.remove('hidden');
+      } else if (state === 'listening') {
+        circle.classList.add('tutor-listening');
+      } else if (state === 'happy') {
+        circle.classList.add('tutor-happy');
+        eyesNormal.classList.add('hidden');
+        eyesHappy.classList.remove('hidden');
+      }
+    }
+
+    function playSamplePronunciation(lang = 'en-US', rate = 0.94) {
+      const item = spkQueue[spkIndex];
+      if (!item) return;
+
+      setAiTutorState('speaking');
+      speakText(
+        item.word,
+        lang,
+        rate,
+        () => setAiTutorState('speaking'),
+        () => {
+          if (!spkIsRecording) setAiTutorState('idle');
+        }
+      );
+    }
+
+    function toggleSpeakingMeaning() {
+      spkMeaningVisible = !spkMeaningVisible;
+      const meaningEl = document.getElementById('spk-meaning-reveal');
+      const btn = document.getElementById('spk-toggle-meaning-btn');
+      const labelEl = document.getElementById('spk-meaning-btn-label');
+
+      btn.setAttribute('aria-expanded', spkMeaningVisible ? 'true' : 'false');
+      if (spkMeaningVisible) {
+        meaningEl.classList.remove('hidden');
+        btn.className = 'h-[28px] px-3 rounded-[999px] bg-[#E0F2FE] text-[#0284C7] text-[12px] font-medium inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer';
+        labelEl.textContent = 'Ẩn nghĩa';
+      } else {
+        meaningEl.classList.add('hidden');
+        btn.className = 'h-[28px] px-3 rounded-[999px] bg-[#F8FAFC] hover:bg-slate-100 text-[#64748B] text-[12px] font-medium inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer';
+        labelEl.textContent = 'Xem nghĩa';
+      }
+    }
+
+    function resetSpeakingControlsUI() {
+      const controlsArea = document.getElementById('spk-controls-area');
+      const recordBtn = document.getElementById('spk-record-btn');
+      const idleContent = document.getElementById('spk-idle-content');
+      const listeningContent = document.getElementById('spk-listening-content');
+
+      controlsArea.classList.remove('opacity-0', 'pointer-events-none');
+      recordBtn.className = 'record-btn-idle px-5 flex items-center justify-center active:scale-[0.985] cursor-pointer';
+      recordBtn.style.boxShadow = '0 4px 14px rgba(15, 23, 42, 0.06)';
+      idleContent.classList.remove('hidden');
+      listeningContent.classList.add('hidden');
+
+      initCenterVisualizerBars(false);
+
+      document.getElementById('spk-drawer-success').classList.remove('feedback-drawer-visible');
+      document.getElementById('spk-drawer-success').classList.add('feedback-drawer-hidden');
+      document.getElementById('spk-drawer-warning').classList.remove('feedback-drawer-visible');
+      document.getElementById('spk-drawer-warning').classList.add('feedback-drawer-hidden');
+    }
+
+    function loadSpeakingWord() {
+      stopSpeakingAudioCleanup();
+      const total = spkQueue.length;
+      if (spkIndex >= total) {
+        showToast('Hoàn thành phiên luyện Tập nói & Phát âm!');
+        returnToHub();
+        return;
+      }
+
+      const item = spkQueue[spkIndex];
+      document.getElementById('spk-progress-text').textContent = `${spkIndex + 1} / ${total}`;
+      document.getElementById('spk-progress-bar').style.width = `${((spkIndex + 1) / total) * 100}%`;
+
+      const cefrClass = item.cefr.startsWith('C') ? 'cefr-c' : item.cefr.startsWith('B') ? 'cefr-b' : 'cefr-a';
+      const cefrEl = document.getElementById('spk-cefr');
+      cefrEl.textContent = item.cefr;
+      cefrEl.className = `cefr-badge ${cefrClass}`;
+
+      document.getElementById('spk-word').textContent = item.word;
+      document.getElementById('spk-ipa').textContent = item.ipa;
+      document.getElementById('spk-meaning-reveal').textContent = item.meaning;
+
+      spkMeaningVisible = false;
+      document.getElementById('spk-meaning-reveal').classList.add('hidden');
+      const toggleBtn = document.getElementById('spk-toggle-meaning-btn');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.className = 'h-[28px] px-3 rounded-[999px] bg-[#F8FAFC] hover:bg-slate-100 text-[#64748B] text-[12px] font-medium inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer';
+      document.getElementById('spk-meaning-btn-label').textContent = 'Xem nghĩa';
+
+      resetSpeakingControlsUI();
+      lucide.createIcons();
+
+      setTimeout(() => {
+        playSamplePronunciation('en-US', 0.94);
+      }, 220);
+    }
+
+    async function toggleSpeakingRecording() {
+      if (spkIsRecording) {
+        finishSpeakingRecording();
+        return;
+      }
+
+      spkIsRecording = true;
+      spkCapturedTranscript = '';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const recordBtn = document.getElementById('spk-record-btn');
+      const idleContent = document.getElementById('spk-idle-content');
+      const listeningContent = document.getElementById('spk-listening-content');
+
+      recordBtn.className = 'record-btn-listening px-5 flex items-center justify-center active:scale-[0.985] cursor-pointer';
+      recordBtn.style.boxShadow = '0 6px 24px rgba(2, 132, 199, 0.22)';
+      idleContent.classList.add('hidden');
+      listeningContent.classList.remove('hidden');
+
+      initCenterVisualizerBars(true);
+      setAiTutorState('listening');
+      startOrganicVisualizerAnimation();
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          spkMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          spkAudioChunks = [];
+          spkMediaRecorder = new MediaRecorder(spkMediaStream);
+          spkMediaRecorder.ondataavailable = e => {
+            if (e.data.size > 0) spkAudioChunks.push(e.data);
+          };
+          spkMediaRecorder.onstop = () => {
+            if (spkAudioChunks.length > 0) {
+              const blob = new Blob(spkAudioChunks, { type: 'audio/webm' });
+              if (spkLastRecordedUrl) URL.revokeObjectURL(spkLastRecordedUrl);
+              spkLastRecordedUrl = URL.createObjectURL(blob);
+            }
+          };
+          spkMediaRecorder.start();
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            spkAudioContext = new AudioCtx();
+            const source = spkAudioContext.createMediaStreamSource(spkMediaStream);
+            const analyser = spkAudioContext.createAnalyser();
+            analyser.fftSize = 64;
+            source.connect(analyser);
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            clearInterval(spkVisualizerInterval);
+            spkVisualizerInterval = setInterval(() => {
+              analyser.getByteFrequencyData(dataArray);
+              const bars = document.querySelectorAll('#spk-center-visualizer .visualizer-bar');
+              let avgEnergy = 0;
+              bars.forEach((bar, idx) => {
+                const bin = Math.abs(idx - 10);
+                const val = dataArray[bin] || 0;
+                avgEnergy += val;
+                const envelope = 1 - (bin / 13) * 0.55;
+                const h = Math.max(6, Math.min(42, Math.round((val / 255) * 38 * envelope) + 6));
+                bar.style.height = `${h}px`;
+              });
+              const norm = Math.min(1, avgEnergy / (bars.length * 140));
+              const spread = Math.round(22 + norm * 12);
+              const alpha = (0.20 + norm * 0.14).toFixed(2);
+              recordBtn.style.boxShadow = `0 6px ${spread}px rgba(2, 132, 199, ${alpha})`;
+            }, 85);
+          }
+        }
+      } catch (err) {
+        // Fallback already active
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        try {
+          spkRecognition = new SpeechRec();
+          spkRecognition.lang = 'en-US';
+          spkRecognition.interimResults = true;
+          spkRecognition.maxAlternatives = 1;
+
+          spkRecognition.onresult = event => {
+            const transcript = Array.from(event.results)
+              .map(r => r[0].transcript)
+              .join('')
+              .trim();
+            if (transcript) {
+              spkCapturedTranscript = transcript;
+            }
+          };
+
+          spkRecognition.onend = () => {
+            if (spkIsRecording) finishSpeakingRecording();
+          };
+          spkRecognition.start();
+        } catch (e) {}
+      }
+
+      clearTimeout(spkAutoStopTimer);
+      spkAutoStopTimer = setTimeout(() => {
+        if (spkIsRecording) finishSpeakingRecording();
+      }, 3400);
+    }
+
+    function startOrganicVisualizerAnimation() {
+      clearInterval(spkVisualizerInterval);
+      const recordBtn = document.getElementById('spk-record-btn');
+      let tick = 0;
+      spkVisualizerInterval = setInterval(() => {
+        tick += 0.45;
+        const bars = document.querySelectorAll('#spk-center-visualizer .visualizer-bar');
+        bars.forEach((bar, idx) => {
+          const distFromCenter = Math.abs(idx - 10);
+          const envelope = 1 - (distFromCenter / 12) * 0.65;
+          const wave = Math.sin(tick + idx * 0.6) * 0.5 + 0.5;
+          const h = Math.max(7, Math.min(40, Math.round((8 + wave * 28) * envelope)));
+          bar.style.height = `${h}px`;
+        });
+        const pulse = Math.sin(tick * 0.8) * 0.5 + 0.5;
+        recordBtn.style.boxShadow = `0 6px ${Math.round(22 + pulse * 8)}px rgba(2, 132, 199, ${(0.20 + pulse * 0.08).toFixed(2)})`;
+      }, 95);
+    }
+
+    function stopSpeakingAudioCleanup() {
+      spkIsRecording = false;
+      clearInterval(spkVisualizerInterval);
+      clearTimeout(spkAutoStopTimer);
+
+      if (spkRecognition) {
+        try { spkRecognition.stop(); } catch (e) {}
+        spkRecognition = null;
+      }
+      if (spkMediaRecorder && spkMediaRecorder.state !== 'inactive') {
+        try { spkMediaRecorder.stop(); } catch (e) {}
+      }
+      if (spkMediaStream) {
+        spkMediaStream.getTracks().forEach(t => t.stop());
+        spkMediaStream = null;
+      }
+      if (spkAudioContext) {
+        try { spkAudioContext.close(); } catch (e) {}
+        spkAudioContext = null;
+      }
+    }
+
+    function computePronunciationSimilarity(target, spoken) {
+      const a = target.toLowerCase().replace(/[^a-z]/g, '');
+      const b = spoken.toLowerCase().replace(/[^a-z]/g, '');
+      if (!b) return null;
+      if (a === b || b.includes(a)) return 96;
+
+      const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      const dist = dp[a.length][b.length];
+      const maxLen = Math.max(a.length, b.length);
+      return Math.max(35, Math.round(((maxLen - dist) / maxLen) * 100));
+    }
+
+    function finishSpeakingRecording() {
+      stopSpeakingAudioCleanup();
+      const item = spkQueue[spkIndex];
+      if (!item) return;
+
+      let score = 96;
+      if (spkCapturedTranscript) {
+        const computed = computePronunciationSimilarity(item.word, spkCapturedTranscript);
+        if (computed !== null) score = computed;
+      }
+      showSpeakingFeedbackDrawer(score);
+    }
+
+    function showSpeakingFeedbackDrawer(score) {
+      const item = spkQueue[spkIndex];
+      if (!item) return;
+
+      const isLast = spkIndex >= spkQueue.length - 1;
+      initCenterVisualizerBars(false);
+      document.getElementById('spk-controls-area').classList.add('opacity-0', 'pointer-events-none');
+
+      if (score >= 80) {
+        setAiTutorState('happy');
+        document.getElementById('spk-success-title').textContent = `Chính xác! (Độ chuẩn ${score}%)`;
+        document.getElementById('spk-success-meaning').textContent = `Nghĩa: ${item.meaning}`;
+        document.getElementById('spk-success-next-btn').textContent = isLast ? 'Hoàn tất' : 'Tiếp tục';
+
+        const drawer = document.getElementById('spk-drawer-success');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      } else {
+        setAiTutorState('idle');
+        document.getElementById('spk-warning-title').textContent = `Chưa chính xác!`;
+        document.getElementById('spk-warning-hint').innerHTML = `Độ chuẩn ${score}% • Gợi ý phiên âm: <span class="font-bold">${item.ipa}</span>`;
+
+        const drawer = document.getElementById('spk-drawer-warning');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      }
+      lucide.createIcons();
+    }
+
+    function replayUserRecording() {
+      if (spkLastRecordedUrl) {
+        const audio = new Audio(spkLastRecordedUrl);
+        audio.play();
+      } else {
+        const item = spkQueue[spkIndex];
+        if (item) {
+          speakText(item.word, 'en-US', 0.94);
+        }
+      }
+    }
+
+    function continueAfterSuccess() {
+      const item = spkQueue[spkIndex];
+      const masterWord = vocabList.find(w => w.id === item.id);
+      if (masterWord) {
+        masterWord.progress = masterWord.progress < 60 ? 60 : 100;
+      }
+      spkIndex++;
+      loadSpeakingWord();
+    }
+
+    function retrySpeakingWord() {
+      resetSpeakingControlsUI();
+      setAiTutorState('idle');
+      playSamplePronunciation('en-US', 0.94);
+    }
+
+    function skipSpeakingWord() {
+      stopSpeakingAudioCleanup();
+      spkIndex++;
+      loadSpeakingWord();
+    }
+
+    // =====================================================================
+    // 10. VIEW 5: BÀI TEST TỔNG HỢP (DYNAMIC BOTTOM CTA + UNIFIED DRAWERS)
+    // =====================================================================
+    function startComprehensiveTestSession(words) {
+      hideAllViews();
+      document.getElementById('view-test').classList.remove('hidden');
+      qzQueue = [...words];
+      qzIndex = 0;
+      qzScore = 0;
+      renderComprehensiveTestStep();
+    }
+
+    function hideQuizFeedbackDrawers() {
+      document.getElementById('qz-bottom-controls').classList.remove('opacity-0', 'pointer-events-none');
+      ['qz-drawer-success', 'qz-drawer-error'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('feedback-drawer-visible');
+        el.classList.add('feedback-drawer-hidden');
+      });
+    }
+
+    function showQuizSummaryModal() {
+      const total = qzQueue.length;
+      const accuracy = total > 0 ? Math.round((qzScore / total) * 100) : 0;
+      document.getElementById('qz-summary-score').textContent = `${qzScore} / ${total}`;
+      document.getElementById('qz-summary-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('qz-summary-subtitle').textContent =
+        accuracy >= 80
+          ? 'Tuyệt vời! Bạn đã nắm vững phần lớn từ vựng trong bài.'
+          : 'Các từ chưa đúng đã được đánh dấu ưu tiên ôn tập lại.';
+      document.getElementById('qz-summary-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeQuizSummaryAndReturn() {
+      document.getElementById('qz-summary-modal').classList.add('hidden');
+      returnToHub();
+    }
+
+    function renderComprehensiveTestStep() {
+      hideQuizFeedbackDrawers();
+      qzQuestionLocked = false;
+      qzHadMistakeOnCurrent = false;
+
+      if (qzIndex >= qzQueue.length) {
+        showQuizSummaryModal();
+        return;
+      }
+
+      const item = qzQueue[qzIndex];
+      document.getElementById('qz-progress-text').textContent = `${qzIndex + 1} / ${qzQueue.length}`;
+      document.getElementById('qz-progress-bar').style.width = `${((qzIndex + 1) / qzQueue.length) * 100}%`;
+
+      const cefrClass = item.cefr.startsWith('C') ? 'cefr-c' : item.cefr.startsWith('B') ? 'cefr-b' : 'cefr-a';
+      const badge = document.getElementById('qz-badge');
+      badge.textContent = item.cefr;
+      badge.className = `cefr-badge ${cefrClass}`;
+
+      const isReverse = qzIndex % 2 === 1;
+      document.getElementById('qz-skill-tag').textContent = isReverse
+        ? 'Bài test • Dịch nghĩa Việt → Anh'
+        : 'Bài test • Nghe & Nhận diện từ';
+
+      document.getElementById('qz-word').textContent = isReverse ? item.meaning : item.word;
+      document.getElementById('qz-ipa').textContent = isReverse ? `(${item.pos})` : item.ipa;
+
+      const qzStrip = document.getElementById('qz-card-progress');
+      qzStrip.style.width = `${item.progress}%`;
+      qzStrip.style.backgroundColor = getSolidProgressColor(item.progress);
+
+      qzCurrentCorrectAnswer = isReverse ? item.word : item.meaning;
+      const distractors = vocabList
+        .filter(w => w.id !== item.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(w => (isReverse ? w.word : w.meaning));
+      const choices = [qzCurrentCorrectAnswer, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('qz-options-container').innerHTML = choices.map(ch => `
+        <button
+          type="button"
+          data-choice="${ch.replace(/"/g, '&quot;')}"
+          onclick="answerQuizOption(this)"
+          class="qz-opt-btn w-full p-3.5 rounded-[14px] bg-[#FFFFFF] hover:bg-sky-50/70 text-left text-[15px] font-semibold text-[#0F172A] border-0 shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer"
+        >
+          <span class="flex-1">${ch}</span>
+          <span class="qz-opt-status-icon shrink-0"></span>
+        </button>
+      `).join('');
+
+      lucide.createIcons();
+      speakText(item.word, 'en-US');
+    }
+
+    function answerQuizOption(btn) {
+      if (qzQuestionLocked) return;
+      qzQuestionLocked = true;
+
+      const chosen = btn.getAttribute('data-choice');
+      const isCorrect = chosen === qzCurrentCorrectAnswer;
+      const item = qzQueue[qzIndex];
+      const isLast = qzIndex >= qzQueue.length - 1;
+
+      document.querySelectorAll('.qz-opt-btn').forEach(b => {
+        b.disabled = true;
+      });
+
+      document.getElementById('qz-bottom-controls').classList.add('opacity-0', 'pointer-events-none');
+
+      if (isCorrect) {
+        btn.className = 'qz-opt-btn w-full p-3.5 rounded-[14px] bg-[#ECFDF5] text-left text-[15px] font-semibold text-[#065F46] border-0 shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-between gap-3 transition';
+        btn.querySelector('.qz-opt-status-icon').innerHTML = '<i data-lucide="check" class="w-4 h-4 text-[#065F46]"></i>';
+
+        if (!qzHadMistakeOnCurrent) {
+          qzScore++;
+          const masterWord = vocabList.find(w => w.id === item.id);
+          if (masterWord) {
+            masterWord.progress = masterWord.progress < 60 ? 60 : 100;
+          }
+        }
+
+        document.getElementById('qz-success-detail').textContent = `Nghĩa: ${item.meaning}`;
+        document.getElementById('qz-success-next-btn').textContent = isLast ? 'Hoàn tất bài test' : 'Câu tiếp theo →';
+
+        const drawer = document.getElementById('qz-drawer-success');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      } else {
+        qzHadMistakeOnCurrent = true;
+        btn.setAttribute('data-wrong-tried', 'true');
+        btn.className = 'qz-opt-btn w-full p-3.5 rounded-[14px] bg-[#FFF1F2] text-left text-[15px] font-semibold text-[#BE123C] border-0 shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex items-center justify-between gap-3 transition';
+        btn.querySelector('.qz-opt-status-icon').innerHTML = '<i data-lucide="x" class="w-4 h-4 text-[#BE123C]"></i>';
+
+        document.getElementById('qz-error-detail').textContent = `Đáp án đúng: ${qzCurrentCorrectAnswer}`;
+        document.getElementById('qz-error-ack-btn').textContent = isLast ? 'Hoàn tất bài test' : 'Đã hiểu';
+
+        const drawer = document.getElementById('qz-drawer-error');
+        drawer.classList.remove('feedback-drawer-hidden');
+        drawer.classList.add('feedback-drawer-visible');
+      }
+
+      lucide.createIcons();
+    }
+
+    function retryQuizQuestion() {
+      hideQuizFeedbackDrawers();
+      qzQuestionLocked = false;
+      document.querySelectorAll('.qz-opt-btn').forEach(b => {
+        if (!b.getAttribute('data-wrong-tried')) {
+          b.disabled = false;
+        }
+      });
+    }
+
+    function acknowledgeQuizErrorAndNext() {
+      const item = qzQueue[qzIndex];
+      const masterWord = vocabList.find(w => w.id === item.id);
+      if (masterWord && masterWord.progress > 25) {
+        masterWord.progress = 25;
+      }
+      qzIndex++;
+      renderComprehensiveTestStep();
+    }
+
+    function advanceQuizAfterFeedback() {
+      qzIndex++;
+      renderComprehensiveTestStep();
+    }
+
+    function skipQuizQuestion() {
+      if (qzQuestionLocked) return;
+      const item = qzQueue[qzIndex];
+      const masterWord = vocabList.find(w => w.id === item.id);
+      if (masterWord && masterWord.progress > 25) {
+        masterWord.progress = 25;
+      }
+      qzIndex++;
+      renderComprehensiveTestStep();
+    }
+
+    function speakQuizWord(lang) {
+      const item = qzQueue[qzIndex];
+      if (item) speakText(item.word, lang);
+    }
+
+    // =====================================================================
+    // 11. GLOBAL TOAST FEEDBACK (LIGHT MODE FLOATING PILL) & INIT
+    // =====================================================================
+    let toastTimer;
+    function showToast(msg, variant = 'default') {
+      const toast = document.getElementById('toast');
+      const badgeDefault = document.getElementById('toast-badge-default');
+      const badgeDelete = document.getElementById('toast-badge-delete');
+      const badgeWarning = document.getElementById('toast-badge-warning');
+      const text = document.getElementById('toast-msg');
+
+      text.textContent = msg;
+
+      badgeDefault.classList.add('hidden');
+      badgeDefault.classList.remove('inline-flex');
+      badgeDelete.classList.add('hidden');
+      badgeDelete.classList.remove('inline-flex');
+      badgeWarning.classList.add('hidden');
+      badgeWarning.classList.remove('inline-flex');
+
+      if (variant === 'delete') {
+        badgeDelete.classList.remove('hidden');
+        badgeDelete.classList.add('inline-flex');
+      } else if (variant === 'warning') {
+        badgeWarning.classList.remove('hidden');
+        badgeWarning.classList.add('inline-flex');
+      } else {
+        badgeDefault.classList.remove('hidden');
+        badgeDefault.classList.add('inline-flex');
+      }
+
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Initialize Hub & Visualizer
+    renderModeSelectorCards();
+    renderWordList();
+    initCenterVisualizerBars(false);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
